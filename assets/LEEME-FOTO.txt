@@ -1,0 +1,8 @@
+Coloca aquí tu foto recortada con fondo transparente en formato PNG llamada:
+mi-foto.png
+
+Ruta esperada:
+C:\Users\alejo\.gemini\antigravity\scratch\portafolio-web\assets\mi-foto.png
+
+Mientras no exista el archivo, la web mostrará automáticamente un marco holográfico de vista previa sin romper el diseño.
+Cuando guardes tu imagen `mi-foto.png` en esta carpeta y recargues la página, aparecerá integrada con luz cyan detrás y desvanecido limpio en la base.

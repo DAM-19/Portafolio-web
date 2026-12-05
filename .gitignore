@@ -1,0 +1,12 @@
+# Netlify local state
+.netlify/
+
+# Environment & secrets
+.env
+.env.*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
