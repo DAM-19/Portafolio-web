@@ -9,31 +9,31 @@
 window.PORTFOLIO_DATA = {
   profile: {
     brand: "ALEJO.DEV", // Cambia por tu alias o marca
-    name: "Tu Nombre",
+    name: "Alejandro",
     // Coloca tu foto recortada en PNG (fondo transparente) dentro de assets/mi-foto.png
     avatarPng: "assets/mi-foto.png",
-    avatarAlt: "Foto de perfil en PNG sin fondo",
-    roleHeadline: "Apps Interactivas · Juegos · Arte 3D",
+    avatarAlt: "Foto de perfil",
+    roleHeadline: "Apps Interactivas · Juegos · Diseño 3D",
     rolesTyped: [
       "Apps con Kotlin, GitHub & HTML/CSS/JS",
-      "Videojuegos en Unity WebGL, Construct & Unreal",
-      "Arte 3D en Blender, Maya & Texturizado PBR"
+      "Videojuegos en Unity WebGL, Construct & Unity",
+      "Diseño 3D en Blender, Maya & Texturizado"
     ],
-    availability: "DISPONIBLE PARA PROYECTOS & ESTUDIOS",
+    availability: "DISPONIBLE PARA PROYECTOS & CONTRATOS",
     bioShort:
-      "Combino desarrollo de apps, motores de videojuegos y modelado 3D para construir experiencias digitales completas con todos los recursos listos para explorar y descargar.",
+      "Combino desarrollo de apps, motores de videojuegos y modelado 3D para construir experiencias digitales completas con todos los recursos listos para explorar y usar.",
     bioLong:
       "Me enfoco en crear experiencias digitales completas: desde aplicaciones funcionales en Kotlin y Web hasta prototipos jugables y assets 3D optimizados. Todo mi material está centralizado en mi carpeta de Google Drive en modo lectura.",
-    location: "Colombia (Remoto)",
+    location: "Bogotá, Colombia (Remoto)",
     experience: "2+ años",
     status: "Construyendo v1.1",
-    email: "tu.correo@ejemplo.com",
-    cvUrl: "https://drive.google.com/",
+    email: "alejomartin9508.com",
+    cvUrl: "https://drive.google.com/drive/folders/1plWdp8OBj9wxQaaOiN7G29P3MsEDaiwu?usp=drive_link",
     // Solo Google Drive en el comienzo (carpeta pública de solo lectura con todo)
     driveFolder: {
       label: "Carpeta Google Drive (Solo lectura)",
-      sublabel: "Todo el portafolio, builds, assets y CV",
-      url: "https://drive.google.com/"
+      sublabel: "Todo el portafolio, builds, assets y demás",
+      url: "https://drive.google.com/drive/folders/1plWdp8OBj9wxQaaOiN7G29P3MsEDaiwu?usp=drive_link"
     },
     stats: [
       { value: "06+", label: "Apps & Tools" },
@@ -49,20 +49,20 @@ window.PORTFOLIO_DATA = {
   apps: [
     {
       id: "app-taskflow",
-      title: "PulseBoard — Gestor de Flujo & Tiempos",
-      status: "LIVE",
+      title: "Depsal 360 - Desarrollo personal",
+      status: "PUBLICADA",
       statusType: "live",
-      category: "Web App",
+      category: "Android App",
       summary:
-        "Aplicación web para organizar sprints, bloques de enfoque y entregas con métricas en tiempo real.",
+        "Caja de herramientas para tu desarrollo personal con IA en un solo lugar.",
       problem:
         "Los tableros tradicionales suelen ser lentos y sobrecargados para equipos pequeños o freelancers.",
       solution:
         "Interfaz limpia de una sola vista con atajos de teclado, temporizador integrado y exportación a JSON/CSV.",
       role: "Diseño UI/UX + Frontend completo",
-      stack: ["HTML/CSS/JS", "GitHub", "LocalStorage", "UI Glass"],
+      stack: ["Kotlin", "Android", "LocalStorage", "Minimalismo"],
       previewStyle: "dashboard",
-      demoUrl: "https://example.com",
+      demoUrl: "https://play.google.com/store/apps/details?id=com.version.depsal360",
       downloadUrl: "https://drive.google.com/",
       repoUrl: "https://github.com/",
       specs: {
@@ -73,20 +73,20 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "app-kotlin-companion",
-      title: "TrackVault — App Móvil en Kotlin",
-      status: "BETA",
-      statusType: "beta",
+      title: "Valcore - Inventario y ventas",
+      status: "PUBLICADA",
+      statusType: "live",
       category: "Android / Kotlin",
       summary:
-        "Aplicación nativa en Kotlin para gestionar tareas rápidas, notas técnicas y enlaces de proyecto sin conexión.",
+        "Gestiona inventario, ventas, cotizaciones y empleados en un solo lugar.",
       problem:
         "Necesitaba consultar referencias, checklists y apuntes técnicos rápido desde el celular sin depender de internet.",
       solution:
         "Arquitectura ligera en Kotlin con almacenamiento local persistente y sincronización exportable.",
       role: "Desarrollo Android en Kotlin + UI",
-      stack: ["Kotlin", "Android", "GitHub", "Material UI"],
+      stack: ["Kotlin", "Android", "IA", "Material UI"],
       previewStyle: "tool",
-      demoUrl: "https://drive.google.com/",
+      demoUrl: "https://play.google.com/store/apps/details?id=com.novabyte.business",
       downloadUrl: "https://drive.google.com/",
       repoUrl: "https://github.com/",
       specs: {
@@ -97,18 +97,18 @@ window.PORTFOLIO_DATA = {
     },
     {
       id: "app-configurator",
-      title: "Visor Interactivo de Productos 3D",
+      title: "Compostot - Estaciones para perros",
       status: "LIVE",
-      statusType: "live",
-      category: "Web 3D App",
+      statusType: "beta",
+      category: "Android App",
       summary:
-        "Configurador web donde el usuario rota piezas, cambia materiales en vivo y descarga fichas técnicas.",
+        "Prototipo de una app que conectaria estaciones con productos para perros en parques con usuarios.",
       problem:
         "Las fotos estáticas no muestran detalles mecánicos ni acabados en páginas de producto.",
       solution:
         "Visor ligero WebGL optimizado para móvil con selector de colores e iluminación dinámica.",
       role: "Modelado 3D + Integración Web",
-      stack: ["HTML/CSS/JS", "WebGL", "GLTF", "Responsive"],
+      stack: ["Prototipo", "App", "Github", "Responsive"],
       previewStyle: "visor3d",
       demoUrl: "https://example.com",
       downloadUrl: "https://drive.google.com/",
@@ -154,19 +154,19 @@ window.PORTFOLIO_DATA = {
   games: [
     {
       id: "game-neon-drift",
-      title: "Neon Core: Protocol",
+      title: "Business Hub",
       status: "WEBGL PLAYABLE",
       statusType: "live",
       genre: "Acción / Arcade 3D",
       engine: "Unity WebGL",
       summary:
-        "Prototipo de acción rápida en arena futurista exportado a WebGL para jugar directo en navegador.",
+        "Prototipo de manejo empresarial tipo civilization exportado a WebGL para jugar directo en navegador.",
       problem:
         "Lograr sensación de impacto fluida a 60 FPS corriendo dentro de WebGL sin tiempos de carga largos.",
       solution:
         "Object pooling para proyectiles, compresión de texturas y post-procesado optimizado.",
       role: "Game Design · Programación · Entorno 3D",
-      stack: ["Unity WebGL", "C#", "Blender", "URP"],
+      stack: ["Unity WebGL", "C#", "Blender", "Material slots"],
       previewStyle: "arcade",
       playUrl: "https://drive.google.com/",
       downloadUrl: "https://drive.google.com/",
