@@ -1,0 +1,20 @@
+Guarda tus imágenes y videos aquí para que aparezcan directo en las tarjetas:
+
+1. Imágenes de Apps (assets/apps/):
+   - depsal360.jpg
+   - valcore.jpg
+   - compostot.jpg
+
+2. Imágenes de Juegos (assets/games/):
+   - business-hub.jpg
+   - sector-zero.jpg
+   - en-construccion.jpg
+
+3. Videos 3D (assets/videos/):
+   - soldado-futurista.mp4
+   - ninja-discoteca.mp4
+   - proyecto-patente.mp4
+   - mesa-impresion-3d.mp4
+
+Nota: También puedes cambiar cualquier ruta o extensión (.png, .webp, .mp4) en data/portfolio-data.js.
+Para que la web cargue rápido en Netlify, procura comprimir tus .mp4 (idealmente < 10-15 MB).

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * APP.JS — Fondo interactivo, foto PNG con halo 3D, tilt hover y barras
+ * APP.JS — Renderizado dinámico, videos 3D, imágenes y contacto directo
  * ============================================================================
  */
 (() => {
@@ -27,8 +27,17 @@
     toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
   }
 
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(`${label} copiado al portapapeles`);
+    } catch {
+      showToast(`${label}: ${text}`);
+    }
+  }
+
   // ==========================================================================
-  // 1. HIDRATAR PERFIL, SOLO GOOGLE DRIVE Y FOTO PNG EN HERO
+  // 1. HIDRATAR PERFIL, GOOGLE DRIVE Y FOTO PNG EN HERO
   // ==========================================================================
   function initProfile() {
     const p = data.profile;
@@ -39,10 +48,8 @@
     $("#heroName").textContent = p.name;
     $("#heroBio").textContent = p.bioShort;
     $("#aboutBioLong").textContent = p.bioLong;
-    $("#emailDisplay").textContent = p.email;
     $("#cvLink").href = p.cvUrl;
 
-    // Solo Google Drive (carpeta de lectura con todo)
     const drive = p.driveFolder || {
       label: "Carpeta Google Drive (Solo lectura)",
       sublabel: "Todo el portafolio y recursos",
@@ -66,7 +73,6 @@
       </a>
     `;
 
-    // Foto PNG sin fondo con fallback automático elegante
     const img = $("#heroAvatarImg");
     const placeholder = $("#avatarPlaceholder");
     if (p.avatarPng) {
@@ -85,7 +91,6 @@
       placeholder.hidden = false;
     }
 
-    // Stats en Dock inferior
     $("#heroStatsGrid").innerHTML = p.stats
       .map(
         (s) => `
@@ -107,7 +112,7 @@
   }
 
   // ==========================================================================
-  // 2. FONDO DINÁMICO INTERACTIVO (CONSTELACIÓN / ONDA CYBER 3D / AURORA)
+  // 2. FONDO DINÁMICO INTERACTIVO
   // ==========================================================================
   function initBackgroundFX() {
     const canvas = $("#bgFxCanvas");
@@ -156,7 +161,6 @@
           if (n.x < 0 || n.x > w) n.vx *= -1;
           if (n.y < 0 || n.y > h) n.vy *= -1;
 
-          // Conexiones entre nodos
           for (let j = i + 1; j < nodes.length; j++) {
             const m = nodes[j];
             const dist = Math.hypot(n.x - m.x, n.y - m.y);
@@ -171,7 +175,6 @@
             }
           }
 
-          // Conexión reactiva al puntero del mouse
           if (pointer.active) {
             const pd = Math.hypot(n.x - pointer.x, n.y - pointer.y);
             if (pd < 190) {
@@ -231,7 +234,6 @@
           ctx.stroke();
         }
       } else {
-        // Aurora: partículas flotantes suaves
         nodes.forEach((n, idx) => {
           n.y -= 0.28;
           n.x += Math.sin(t + idx) * 0.2;
@@ -294,7 +296,7 @@
   }
 
   // ==========================================================================
-  // 4. MOTOR 3D EN CANVAS (HALO DEL HERO + INSPECTOR DEL MODAL)
+  // 4. NÚCLEO 3D DEL HERO (DETRÁS DE LA FOTO PNG)
   // ==========================================================================
   function buildGeometry(type) {
     const vertices = [];
@@ -357,24 +359,6 @@
           faces.push([a, b, c, d]);
         }
       }
-    } else if (type === "terrain") {
-      const n = 7;
-      for (let z = 0; z < n; z++) {
-        for (let x = 0; x < n; x++) {
-          const nx = (x / (n - 1)) * 2 - 1;
-          const nz = (z / (n - 1)) * 2 - 1;
-          const h =
-            Math.sin(nx * 2.7) * Math.cos(nz * 2.5) * 0.42 +
-            (Math.abs(nx) < 0.3 && Math.abs(nz) < 0.3 ? 0.25 : 0);
-          vertices.push([nx * 1.15, h - 0.15, nz * 1.15]);
-        }
-      }
-      for (let z = 0; z < n - 1; z++) {
-        for (let x = 0; x < n - 1; x++) {
-          const i = z * n + x;
-          faces.push([i, i + 1, i + n + 1, i + n]);
-        }
-      }
     } else {
       const s = 0.78;
       vertices.push(
@@ -391,17 +375,15 @@
     return { vertices, faces };
   }
 
-  function create3DViewport(canvas, initialShape = "icosahedron", scaleFactor = 0.62) {
+  function create3DViewport(canvas, initialShape = "icosahedron", scaleFactor = 0.72) {
     const ctx = canvas.getContext("2d");
     let geometry = buildGeometry(initialShape);
     let rotX = 0.42;
     let rotY = 0.65;
     let wireframeOnly = true;
-    let autoRotate = true;
     let dragging = false;
     let lastX = 0;
     let lastY = 0;
-    let rafId = null;
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
@@ -425,11 +407,7 @@
       const dist = 3.4;
       const scale = Math.min(w, h) * scaleFactor;
       const factor = dist / (dist + z2);
-      return {
-        sx: w / 2 + x1 * factor * scale,
-        sy: h / 2 - y2 * factor * scale,
-        z: z2
-      };
+      return { sx: w / 2 + x1 * factor * scale, sy: h / 2 - y2 * factor * scale, z: z2 };
     }
 
     function render() {
@@ -438,9 +416,7 @@
       const h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
-      if (autoRotate && !dragging) {
-        rotY += 0.007;
-      }
+      if (!dragging) rotY += 0.007;
 
       const projected = geometry.vertices.map((v) => project(v, w, h));
       const sortedFaces = geometry.faces
@@ -484,32 +460,24 @@
         });
       }
 
-      rafId = requestAnimationFrame(render);
+      requestAnimationFrame(render);
     }
 
-    const onDown = (x, y) => {
+    canvas.addEventListener("mousedown", (e) => {
       dragging = true;
-      lastX = x;
-      lastY = y;
-    };
-    const onMove = (x, y) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener("mousemove", (e) => {
       if (!dragging) return;
-      rotY += (x - lastX) * 0.01;
-      rotX += (y - lastY) * 0.01;
-      lastX = x;
-      lastY = y;
-    };
-    const onUp = () => {
+      rotY += (e.clientX - lastX) * 0.01;
+      rotX += (e.clientY - lastY) * 0.01;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener("mouseup", () => {
       dragging = false;
-    };
-
-    canvas.addEventListener("mousedown", (e) => onDown(e.clientX, e.clientY));
-    window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
-    window.addEventListener("mouseup", onUp);
-
-    canvas.addEventListener("touchstart", (e) => onDown(e.touches[0].clientX, e.touches[0].clientY));
-    canvas.addEventListener("touchmove", (e) => onMove(e.touches[0].clientX, e.touches[0].clientY));
-    canvas.addEventListener("touchend", onUp);
+    });
 
     resize();
     window.addEventListener("resize", resize);
@@ -521,40 +489,49 @@
       },
       setWireframe(val) {
         wireframeOnly = val;
-      },
-      setAutoRotate(val) {
-        autoRotate = val;
-      },
-      destroy() {
-        cancelAnimationFrame(rafId);
-        window.removeEventListener("resize", resize);
       }
     };
   }
 
   // ==========================================================================
-  // 5. RENDERIZAR SECCIONES (APPS -> JUEGOS -> 3D -> RECURSOS -> SKILLS)
+  // 5. RENDERIZAR APPS, JUEGOS, 3D (CON VIDEOS) Y SKILLS
   // ==========================================================================
+  function renderImagePreview(src, title, status, statusType, badgeText, placeholderLabel) {
+    return `
+      <div class="card-preview">
+        <img
+          class="card-media-img"
+          src="${esc(src || "")}"
+          alt="${esc(title)}"
+          loading="lazy"
+          onerror="this.hidden=true; this.nextElementSibling.hidden=true; this.parentElement.querySelector('.card-media-fallback').hidden=false;"
+        />
+        <div class="card-media-scrim"></div>
+        <div class="card-media-fallback" hidden>
+          <span class="fallback-icon">🖼</span>
+          <span class="fallback-text">${esc(placeholderLabel)}<br /><code>${esc(src || "")}</code></span>
+        </div>
+        <div class="preview-top">
+          <span class="status-pill ${statusType === "live" ? "status-live" : "status-beta"}">${esc(status)}</span>
+          <span class="category-badge">${esc(badgeText)}</span>
+        </div>
+      </div>
+    `;
+  }
+
   function renderApps() {
     $("#appsGrid").innerHTML = data.apps
       .map(
         (app) => `
-      <article class="glass-card project-card reveal" data-kind="apps" data-id="${esc(app.id)}">
-        <div class="card-preview">
-          <div class="preview-top">
-            <span class="status-pill ${app.statusType === "live" ? "status-live" : "status-beta"}">${esc(
-              app.status
-            )}</span>
-            <span class="category-badge">${esc(app.category)}</span>
-          </div>
-          <div class="preview-wire-art">
-            <div class="mini-ui-bars">
-              <div class="mini-bar" style="width: 72%"></div>
-              <div class="mini-bar" style="width: 92%"></div>
-              <div class="mini-bar" style="width: 54%"></div>
-            </div>
-          </div>
-        </div>
+      <article class="glass-card project-card reveal">
+        ${renderImagePreview(
+          app.image,
+          app.title,
+          app.status,
+          app.statusType,
+          app.category,
+          "Agrega tu captura de app aquí:"
+        )}
 
         <div class="card-body">
           <h3 class="card-title">${esc(app.title)}</h3>
@@ -565,25 +542,9 @@
         </div>
 
         <div class="card-actions">
-          <a class="btn btn-primary" href="${esc(app.demoUrl)}" target="_blank" rel="noopener noreferrer">Probar ↗</a>
-          <a class="btn btn-glass" href="${esc(app.downloadUrl)}" target="_blank" rel="noopener noreferrer">Drive ↓</a>
+          <a class="btn btn-primary" href="${esc(app.demoUrl)}" target="_blank" rel="noopener noreferrer">Descargar ↗</a>
         </div>
       </article>`
-      )
-      .join("");
-
-    $("#appLabList").innerHTML = data.appLabTools
-      .map(
-        (tool) => `
-      <a class="lab-item" href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">
-        <div>
-          <h4>${esc(tool.name)}</h4>
-          <p>${esc(tool.desc)}</p>
-        </div>
-        <span class="status-pill ${tool.badge === "BETA" ? "status-beta" : "status-live"}">${esc(
-          tool.badge
-        )}</span>
-      </a>`
       )
       .join("");
   }
@@ -592,18 +553,15 @@
     $("#gamesGrid").innerHTML = data.games
       .map(
         (game) => `
-      <article class="glass-card project-card reveal" data-kind="games" data-id="${esc(game.id)}">
-        <div class="card-preview preview-${esc(game.previewStyle || "arcade")}">
-          <div class="preview-top">
-            <span class="status-pill ${game.statusType === "live" ? "status-live" : "status-beta"}">${esc(
-              game.status
-            )}</span>
-            <span class="category-badge">${esc(game.engine)}</span>
-          </div>
-          <div class="preview-wire-art">
-            <span class="mini-3d-badge">▶ ${esc(game.genre)}</span>
-          </div>
-        </div>
+      <article class="glass-card project-card reveal">
+        ${renderImagePreview(
+          game.image,
+          game.title,
+          game.status,
+          game.statusType,
+          game.engine,
+          "Agrega tu imagen del juego aquí:"
+        )}
 
         <div class="card-body">
           <h3 class="card-title">${esc(game.title)}</h3>
@@ -616,7 +574,6 @@
 
         <div class="card-actions">
           <a class="btn btn-primary" href="${esc(game.playUrl)}" target="_blank" rel="noopener noreferrer">Jugar ↗</a>
-          <a class="btn btn-glass" href="${esc(game.downloadUrl)}" target="_blank" rel="noopener noreferrer">Drive ↓</a>
         </div>
       </article>`
       )
@@ -627,19 +584,32 @@
     const items =
       filter === "todos"
         ? data.threeD
-        : data.threeD.filter((item) => item.subCategory === filter);
+        : data.threeD.filter((item) => {
+            const cats = item.subCategories || [item.subCategory];
+            return cats.includes(filter);
+          });
 
     $("#threeDGrid").innerHTML = items
       .map(
         (item) => `
-      <article class="glass-card project-card" data-kind="threeD" data-id="${esc(item.id)}">
-        <div class="card-preview preview-3d">
+      <article class="glass-card project-card">
+        <div class="card-preview preview-video">
           <div class="preview-top">
             <span class="status-pill status-live">${esc(item.subLabel)}</span>
-            <span class="category-badge">${esc(item.polyCount)}</span>
           </div>
-          <div class="preview-wire-art">
-            <span class="mini-3d-badge">◆ Abrir Inspector 3D · ${esc(item.textures)}</span>
+          <video
+            class="card-media-video"
+            src="${esc(item.video || "")}"
+            controls
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+          ></video>
+          <div class="card-media-fallback" hidden>
+            <span class="fallback-icon">▶</span>
+            <span class="fallback-text">Sube tu video 3D (.mp4) en:<br /><code>${esc(item.video || "")}</code></span>
           </div>
         </div>
 
@@ -653,48 +623,20 @@
         </div>
 
         <div class="card-actions">
-          <button class="btn btn-primary js-open-modal" type="button">Inspeccionar 3D</button>
-          <a class="btn btn-glass" href="${esc(item.downloadUrl)}" target="_blank" rel="noopener noreferrer">Drive ↓</a>
+          <a class="btn btn-primary" href="${esc(item.demoUrl)}" target="_blank" rel="noopener noreferrer">Ver carpeta en Drive ↗</a>
         </div>
       </article>`
       )
       .join("");
-  }
 
-  function renderResources(searchText = "", typeFilter = "Todos") {
-    const q = searchText.trim().toLowerCase();
-    const list = data.resources.filter((r) => {
-      const matchType = typeFilter === "Todos" || r.type === typeFilter;
-      const matchQuery =
-        !q ||
-        r.name.toLowerCase().includes(q) ||
-        r.format.toLowerCase().includes(q) ||
-        r.host.toLowerCase().includes(q);
-      return matchType && matchQuery;
+    // Manejo de error en <video> cuando el .mp4 aún no existe
+    $$("#threeDGrid video").forEach((vid) => {
+      vid.addEventListener("error", () => {
+        vid.hidden = true;
+        const fb = vid.nextElementSibling;
+        if (fb) fb.hidden = false;
+      });
     });
-
-    const tbody = $("#resourcesTableBody");
-    if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 1.5rem;">No se encontraron recursos con ese filtro.</td></tr>`;
-      return;
-    }
-
-    tbody.innerHTML = list
-      .map(
-        (r) => `
-      <tr>
-        <td>${esc(r.name)}</td>
-        <td><span class="tag-pill">${esc(r.type)}</span></td>
-        <td><span class="mono-cmd">${esc(r.format)}</span></td>
-        <td>${esc(r.size)}</td>
-        <td>${esc(r.host)}</td>
-        <td>${esc(r.license)}</td>
-        <td class="text-right">
-          <a class="btn btn-sm btn-glass" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Abrir Drive ↓</a>
-        </td>
-      </tr>`
-      )
-      .join("");
   }
 
   function renderSkills() {
@@ -724,8 +666,73 @@
       .join("");
   }
 
+  function renderContactChannels() {
+    const p = data.profile;
+    const c = p.contact || {};
+    const email = c.email || p.email;
+    const waLabel = c.whatsappLabel || "+57 300 000 0000";
+    const waHandle = c.whatsappHandle || "";
+    const waUrl = c.whatsappUrl || "https://wa.me/";
+    const phoneDisplay = c.phoneDisplay || waLabel;
+    const phoneHref = c.phoneHref || `tel:${phoneDisplay.replace(/\s+/g, "")}`;
+    const driveUrl = p.driveFolder ? p.driveFolder.url : p.cvUrl;
+
+    $("#contactChannelsGrid").innerHTML = `
+      <div class="contact-channel-card">
+        <div class="channel-top">
+          <span class="channel-label">WhatsApp</span>
+          <span class="status-pill status-live">RÁPIDO</span>
+        </div>
+        <div class="channel-value">${esc(waLabel)}</div>
+        <div class="channel-sub">${waHandle ? `Usuario: ${esc(waHandle)}` : "Chat directo"}</div>
+        <div class="channel-actions">
+          <a class="btn btn-primary" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer">Escribir ↗</a>
+          <button class="btn btn-glass js-copy" data-copy="${esc(waHandle || waLabel)}" data-label="WhatsApp" type="button">Copiar</button>
+        </div>
+      </div>
+
+      <div class="contact-channel-card">
+        <div class="channel-top">
+          <span class="channel-label">Teléfono</span>
+          <span class="tag-pill">LLAMADA</span>
+        </div>
+        <div class="channel-value">${esc(phoneDisplay)}</div>
+        <div class="channel-sub">Disponible para llamadas o mensajes</div>
+        <div class="channel-actions">
+          <a class="btn btn-primary" href="${esc(phoneHref)}">Llamar ↗</a>
+          <button class="btn btn-glass js-copy" data-copy="${esc(phoneDisplay)}" data-label="Teléfono" type="button">Copiar</button>
+        </div>
+      </div>
+
+      <div class="contact-channel-card">
+        <div class="channel-top">
+          <span class="channel-label">Correo</span>
+          <span class="tag-pill">EMAIL</span>
+        </div>
+        <div class="channel-value">${esc(email)}</div>
+        <div class="channel-sub">Propuestas, contratos y envíos</div>
+        <div class="channel-actions">
+          <a class="btn btn-primary" href="mailto:${esc(email)}">Escribir ↗</a>
+          <button class="btn btn-glass js-copy" data-copy="${esc(email)}" data-label="Correo" type="button">Copiar</button>
+        </div>
+      </div>
+
+      <div class="contact-channel-card">
+        <div class="channel-top">
+          <span class="channel-label">Google Drive</span>
+          <span class="status-pill status-live">SOLO LECTURA</span>
+        </div>
+        <div class="channel-value">Carpeta completa</div>
+        <div class="channel-sub">Assets, builds, renders y CV</div>
+        <div class="channel-actions">
+          <a class="btn btn-glass" href="${esc(driveUrl)}" target="_blank" rel="noopener noreferrer">Abrir Drive ↗</a>
+        </div>
+      </div>
+    `;
+  }
+
   // ==========================================================================
-  // 6. HOVER 3D TILT + SPOTLIGHT + CURSOR MAGNETIC + ANIMACIÓN DE BARRAS
+  // 6. HOVER 3D TILT + SPOTLIGHT + ANIMACIÓN DE BARRAS
   // ==========================================================================
   function initHoverEffects() {
     const glow = $("#cursorGlow");
@@ -738,11 +745,10 @@
       ring.style.top = `${e.clientY}px`;
       ring.classList.add("active");
 
-      const interactive = e.target.closest("a, button, .project-card, .lab-item");
+      const interactive = e.target.closest("a, button");
       ring.classList.toggle("hovering", Boolean(interactive));
     });
 
-    // Parallax suave para los HUD chips de la foto PNG
     const arena = $("#portraitArena");
     if (arena) {
       arena.addEventListener("pointermove", (e) => {
@@ -761,19 +767,16 @@
       });
     }
 
-    // Delegación para Spotlight + 3D Tilt en todas las .glass-card
     document.addEventListener("pointermove", (e) => {
       const card = e.target.closest(".glass-card");
       if (!card) return;
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty("--mx", `${x}px`);
-      card.style.setProperty("--my", `${y}px`);
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
 
       if (card.classList.contains("project-card") || card.classList.contains("skill-group-card")) {
-        const rx = ((y / rect.height) - 0.5) * -6;
-        const ry = ((x / rect.width) - 0.5) * 6;
+        const rx = ((e.clientY - rect.top) / rect.height - 0.5) * -5;
+        const ry = ((e.clientX - rect.left) / rect.width - 0.5) * 5;
         card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
       }
     });
@@ -812,136 +815,7 @@
   }
 
   // ==========================================================================
-  // 7. MODAL DE DETALLE + INSPECTOR 3D
-  // ==========================================================================
-  let modalViewport = null;
-
-  function openProjectModal(kind, id) {
-    const collection = data[kind] || [];
-    const item = collection.find((x) => x.id === id);
-    if (!item) return;
-
-    if (modalViewport) {
-      modalViewport.destroy();
-      modalViewport = null;
-    }
-
-    const stage = $("#modalVisualStage");
-    const controls3d = $("#modal3dControls");
-    stage.innerHTML = "";
-
-    if (kind === "threeD") {
-      const canvas = document.createElement("canvas");
-      stage.appendChild(canvas);
-      controls3d.hidden = false;
-
-      modalViewport = create3DViewport(canvas, item.shape3d || "icosahedron");
-      modalViewport.setWireframe(false);
-
-      let autoRot = true;
-      const btnSolid = $("#modalModeSolid");
-      const btnWire = $("#modalModeWire");
-      const btnAuto = $("#modalAutoRotate");
-
-      btnSolid.classList.add("active");
-      btnWire.classList.remove("active");
-      btnAuto.textContent = "Auto-giro: ON";
-
-      btnSolid.onclick = () => {
-        modalViewport.setWireframe(false);
-        btnSolid.classList.add("active");
-        btnWire.classList.remove("active");
-      };
-      btnWire.onclick = () => {
-        modalViewport.setWireframe(true);
-        btnWire.classList.add("active");
-        btnSolid.classList.remove("active");
-      };
-      btnAuto.onclick = () => {
-        autoRot = !autoRot;
-        modalViewport.setAutoRotate(autoRot);
-        btnAuto.textContent = `Auto-giro: ${autoRot ? "ON" : "OFF"}`;
-      };
-    } else {
-      controls3d.hidden = true;
-      stage.innerHTML = `
-        <div style="text-align:center; padding: 1.5rem;">
-          <span class="tag-pill" style="margin-bottom:0.8rem; display:inline-block;">${esc(
-            item.category || item.engine || "Proyecto"
-          )}</span>
-          <h4 style="font-family:var(--font-display); font-size:1.3rem; margin-bottom:0.5rem;">${esc(
-            item.title
-          )}</h4>
-          <p style="font-size:0.86rem; color:var(--text-secondary);">
-            Vista de presentación · Reemplaza este bloque con tu captura, GIF o video .mp4
-          </p>
-        </div>`;
-    }
-
-    $("#modalBadges").innerHTML = `
-      <span class="status-pill status-live">${esc(item.status || item.subLabel || "Proyecto")}</span>
-      <span class="tag-pill">${esc(item.role || "Autor completo")}</span>
-    `;
-    $("#modalTitle").textContent = item.title;
-    $("#modalSummary").textContent = item.summary;
-    $("#modalProblem").textContent = item.problem || "—";
-    $("#modalSolution").textContent = item.solution || "—";
-
-    const specsEntries = Object.entries(item.specs || {});
-    $("#modalSpecs").innerHTML = specsEntries
-      .map(
-        ([k, v]) => `
-      <div class="spec-box">
-        <span class="spec-k">${esc(k)}</span>
-        <span class="spec-v">${esc(v)}</span>
-      </div>`
-      )
-      .join("");
-
-    $("#modalStack").innerHTML = (item.stack || [])
-      .map((t) => `<span class="stack-chip">${esc(t)}</span>`)
-      .join("");
-
-    const primaryHref = item.demoUrl || item.playUrl || "#";
-    const primaryLabel = kind === "games" ? "Jugar Demo ↗" : kind === "threeD" ? "Ver en Drive ↗" : "Abrir App ↗";
-
-    $("#modalActions").innerHTML = `
-      <a class="btn btn-primary" href="${esc(primaryHref)}" target="_blank" rel="noopener noreferrer">${primaryLabel}</a>
-      ${
-        item.downloadUrl
-          ? `<a class="btn btn-glass" href="${esc(
-              item.downloadUrl
-            )}" target="_blank" rel="noopener noreferrer">Descargar de Drive ↓</a>`
-          : ""
-      }
-      ${
-        item.repoUrl
-          ? `<a class="btn btn-outline" href="${esc(
-              item.repoUrl
-            )}" target="_blank" rel="noopener noreferrer">GitHub / Repo</a>`
-          : ""
-      }
-    `;
-
-    const modal = $("#projectModal");
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeProjectModal() {
-    const modal = $("#projectModal");
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-    if (modalViewport) {
-      modalViewport.destroy();
-      modalViewport = null;
-    }
-  }
-
-  // ==========================================================================
-  // 8. EVENTOS GLOBALES
+  // 7. EVENTOS GLOBALES (SIN MODAL EN CARDS)
   // ==========================================================================
   function initEvents() {
     const heroCanvas = $("#hero3dCanvas");
@@ -970,49 +844,11 @@
       });
     });
 
-    let currentResourceType = "Todos";
-    const searchEl = $("#resourceSearch");
-    searchEl.addEventListener("input", () => renderResources(searchEl.value, currentResourceType));
-
-    $$("#resourceFilters .filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        $$("#resourceFilters .filter-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentResourceType = btn.dataset.filter;
-        renderResources(searchEl.value, currentResourceType);
-      });
-    });
-
     document.addEventListener("click", (e) => {
-      const card = e.target.closest(".project-card");
-      if (!card) return;
-      if (e.target.closest("a")) return;
-      openProjectModal(card.dataset.kind, card.dataset.id);
-    });
-
-    $("#modalCloseBtn").addEventListener("click", closeProjectModal);
-    $("#projectModal").addEventListener("click", (e) => {
-      if (e.target.id === "projectModal") closeProjectModal();
-    });
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeProjectModal();
-    });
-
-    $("#copyEmailBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(data.profile.email);
-        showToast("Correo copiado al portapapeles");
-      } catch {
-        showToast(`Correo: ${data.profile.email}`);
+      const copyBtn = e.target.closest(".js-copy");
+      if (copyBtn) {
+        copyText(copyBtn.dataset.copy, copyBtn.dataset.label || "Dato");
       }
-    });
-
-    $("#contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = $("#cName").value.trim();
-      const type = $("#cType").value;
-      showToast(`¡Gracias ${name}! Mensaje preparado (${type}).`);
-      e.target.reset();
     });
 
     const menuToggle = $("#menuToggle");
@@ -1057,8 +893,8 @@
   renderApps();
   renderGames();
   render3D("todos");
-  renderResources();
   renderSkills();
+  renderContactChannels();
   initTypewriter();
   initHoverEffects();
   initSkillBarsAnimation();

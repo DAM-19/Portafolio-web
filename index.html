@@ -6,7 +6,7 @@
   <title>Portafolio | Apps · Juegos · Arte 3D</title>
   <meta
     name="description"
-    content="Portafolio interactivo de aplicaciones, videojuegos y arte 3D (entornos, personajes y piezas) con recursos en Google Drive."
+    content="Portafolio interactivo de aplicaciones, videojuegos y diseño 3D con acceso directo a Google Drive y Google Play."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,7 +45,6 @@
         <a href="#apps" class="nav-link">Apps</a>
         <a href="#juegos" class="nav-link">Juegos</a>
         <a href="#tres-d" class="nav-link">3D</a>
-        <a href="#recursos" class="nav-link">Recursos</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#sobre-mi" class="nav-link">Sobre mí</a>
       </nav>
@@ -59,7 +58,7 @@
         >
           Fondo: Constelación
         </button>
-        <a href="#contacto" class="btn btn-primary btn-sm">Hablemos ↗</a>
+        <a href="#contacto" class="btn btn-primary btn-sm">Contacto ↗</a>
         <button
           class="menu-toggle"
           id="menuToggle"
@@ -79,22 +78,21 @@
     <section class="hero section" id="inicio">
       <div class="container">
         <div class="hero-stage-grid">
-          <!-- Columna izquierda: Identidad + CTA + Solo Google Drive -->
           <div class="hero-content reveal">
             <div class="status-badge">
               <span class="pulse-dot"></span>
-              <span id="availabilityBadge">DISPONIBLE PARA PROYECTOS & ESTUDIOS</span>
+              <span id="availabilityBadge">DISPONIBLE PARA PROYECTOS & CONTRATOS</span>
             </div>
 
             <p class="terminal-path">~/portafolio/apps-juegos-3d</p>
 
             <h1 class="hero-title">
-              Hola, soy <span class="gradient-text" id="heroName">Tu Nombre</span>
+              Hola, soy <span class="gradient-text" id="heroName">Alejandro</span>
             </h1>
 
             <div class="typed-wrapper">
               <span class="typed-prefix">&gt;</span>
-              <span id="typedRole" class="typed-text">Apps · Juegos · Arte 3D</span>
+              <span id="typedRole" class="typed-text">Apps · Juegos · Diseño 3D</span>
               <span class="typed-cursor">|</span>
             </div>
 
@@ -104,15 +102,15 @@
 
             <div class="hero-cta-row">
               <a href="#apps" class="btn btn-primary">Explorar Proyectos ↗</a>
-              <a href="#recursos" class="btn btn-glass">Bóveda de Descargas ↓</a>
-              <a href="#sobre-mi" class="btn btn-outline" id="cvLink" target="_blank" rel="noopener noreferrer">Ver CV</a>
+              <a href="#contacto" class="btn btn-glass">Contacto Directo</a>
+              <a href="#" class="btn btn-outline" id="cvLink" target="_blank" rel="noopener noreferrer">Ver CV / Drive ↗</a>
             </div>
 
-            <!-- Única red/enlace inicial solicitada: Carpeta Google Drive Solo Lectura -->
+            <!-- Única red inicial: Carpeta Google Drive Solo Lectura -->
             <div class="drive-only-wrap" id="driveOnlyWrap"></div>
           </div>
 
-          <!-- Columna derecha: Escenario Dinámico para Foto PNG + Núcleo 3D detrás -->
+          <!-- Escenario Dinámico para Foto PNG + Núcleo 3D detrás -->
           <div class="hero-portrait-stage reveal" id="heroPortraitStage">
             <div class="portrait-backdrop glass-card">
               <div class="stage-header portrait-top-bar">
@@ -124,12 +122,10 @@
               </div>
 
               <div class="portrait-arena" id="portraitArena">
-                <!-- Núcleo 3D girando detrás de la foto PNG -->
                 <canvas id="hero3dCanvas" aria-label="Núcleo 3D interactivo"></canvas>
                 <div class="holo-ring ring-outer" aria-hidden="true"></div>
                 <div class="holo-ring ring-inner" aria-hidden="true"></div>
 
-                <!-- Contenedor de Foto PNG sin fondo -->
                 <div class="avatar-png-wrap" id="avatarPngWrap">
                   <img
                     id="heroAvatarImg"
@@ -137,7 +133,6 @@
                     src="assets/mi-foto.png"
                     alt="Foto de perfil en PNG"
                   />
-                  <!-- Fallback elegante si todavía no han colocado assets/mi-foto.png -->
                   <div class="avatar-placeholder" id="avatarPlaceholder" hidden>
                     <svg viewBox="0 0 200 220" class="silhouette-svg" aria-hidden="true">
                       <defs>
@@ -153,7 +148,6 @@
                   </div>
                 </div>
 
-                <!-- Chips flotantes con parallax del mouse -->
                 <div class="hud-float hud-1" data-depth="18">01 · Apps (Kotlin / Web)</div>
                 <div class="hud-float hud-2" data-depth="-22">02 · Juegos (WebGL / Construct)</div>
                 <div class="hud-float hud-3" data-depth="14">03 · 3D (Blender / Maya)</div>
@@ -162,7 +156,7 @@
           </div>
         </div>
 
-        <!-- Bento Dock Inferior: Métricas + Terminal JSON + Acceso rápido -->
+        <!-- Bento Dock Inferior: Métricas + Terminal JSON -->
         <div class="hero-bottom-dock reveal">
           <div class="glass-card dock-stats" id="heroStatsGrid"></div>
           <div class="glass-card dock-terminal">
@@ -177,43 +171,26 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 1. APLICACIONES (Prioridad #1) + APP LAB SIDEBAR                     -->
+    <!-- 1. APLICACIONES (Ancho completo, imagen + 1 botón Descargar)         -->
     <!-- =================================================================== -->
     <section class="section" id="apps">
       <div class="container">
         <div class="section-header reveal">
           <div>
             <span class="section-eyebrow">01 · PRIORIDAD PRINCIPAL</span>
-            <h2 class="section-title">Aplicaciones &amp; Herramientas</h2>
+            <h2 class="section-title">Aplicaciones</h2>
             <p class="section-subtitle">
-              Apps web, desarrollo en Kotlin y utilidades técnicas listas para probar o descargar desde Drive.
+              Apps móviles y prototipos funcionales desarrollados en Kotlin y tecnologías web.
             </p>
           </div>
-          <a href="#recursos" class="section-link">Ver descargables →</a>
         </div>
 
-        <div class="apps-layout">
-          <div class="cards-grid cards-3" id="appsGrid"></div>
-
-          <aside class="glass-card lab-sidebar reveal">
-            <div class="lab-header">
-              <div>
-                <span class="mono-cmd">&lt;/&gt; App Lab</span>
-                <h3>Micro-Utilidades</h3>
-              </div>
-              <span class="tag-pill">Quick Launch</span>
-            </div>
-            <p class="lab-desc">
-              Herramientas pequeñas y scripts prácticos que uso en mi flujo diario.
-            </p>
-            <div class="lab-list" id="appLabList"></div>
-          </aside>
-        </div>
+        <div class="cards-grid cards-3" id="appsGrid"></div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- 2. JUEGOS Y PROTOTIPOS (Prioridad #2)                                -->
+    <!-- 2. JUEGOS Y PROTOTIPOS (Imagen + 1 botón Jugar)                      -->
     <!-- =================================================================== -->
     <section class="section" id="juegos">
       <div class="container">
@@ -222,10 +199,9 @@
             <span class="section-eyebrow">02 · INTERACTIVO &amp; GAMEPLAY</span>
             <h2 class="section-title">Juegos &amp; Prototipos Jugables</h2>
             <p class="section-subtitle">
-              Experiencias en Unity WebGL, Construct y Unreal Engine con enfoque en jugabilidad y optimización.
+              Experiencias en Unity WebGL, Construct y Unreal Engine con acceso directo para jugar.
             </p>
           </div>
-          <a href="#recursos" class="section-link">Builds descargables →</a>
         </div>
 
         <div class="cards-grid cards-3" id="gamesGrid"></div>
@@ -233,23 +209,23 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. ARTE & MODELOS 3D (Prioridad #3 — Entornos, Personajes, Piezas)   -->
+    <!-- 3. ARTE & MODELOS 3D (Videos + enlace directo a Drive debajo)        -->
     <!-- =================================================================== -->
     <section class="section" id="tres-d">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-eyebrow">03 · PIPELINE GAME-READY</span>
-            <h2 class="section-title">Arte 3D: Entornos, Personajes y Piezas</h2>
+            <span class="section-eyebrow">03 · DISEÑO &amp; ANIMACIÓN 3D</span>
+            <h2 class="section-title">Arte 3D: Personajes, Montajes y Piezas</h2>
             <p class="section-subtitle">
-              Haz clic en cualquier pieza para abrir el <strong>inspector 3D interactivo</strong>, revisar topología/specs y descargar los archivos.
+              Reproduce el video de cada proyecto en la tarjeta y accede directo a su carpeta en Google Drive.
             </p>
           </div>
 
           <div class="filter-pills" id="threeDFilters" role="tablist" aria-label="Filtrar proyectos 3D">
             <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
-            <button class="filter-btn" data-filter="entornos" type="button">Entornos</button>
             <button class="filter-btn" data-filter="personajes" type="button">Personajes</button>
+            <button class="filter-btn" data-filter="montaje" type="button">Montaje</button>
             <button class="filter-btn" data-filter="piezas" type="button">Piezas / Props</button>
           </div>
         </div>
@@ -259,59 +235,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- EXTRA CLAVE: BÓVEDA DE RECURSOS & DESCARGABLES (GOOGLE DRIVE)        -->
-    <!-- =================================================================== -->
-    <section class="section" id="recursos">
-      <div class="container">
-        <div class="glass-card vault-container reveal">
-          <div class="vault-header">
-            <div>
-              <span class="section-eyebrow">RECURSOS EXTERNOS CENTRALIZADOS</span>
-              <h2 class="section-title">Bóveda de Descargas</h2>
-              <p class="section-subtitle">
-                Todos mis paquetes 3D, builds de juegos y apps enlazados directo a mi carpeta de Google Drive (solo lectura).
-              </p>
-            </div>
-
-            <div class="vault-controls">
-              <input
-                type="search"
-                id="resourceSearch"
-                class="search-input"
-                placeholder="Buscar recurso, formato (.blend, .apk, .zip)..."
-                aria-label="Buscar en recursos descargables"
-              />
-              <div class="filter-pills" id="resourceFilters">
-                <button class="filter-btn active" data-filter="Todos" type="button">Todos</button>
-                <button class="filter-btn" data-filter="Apps" type="button">Apps</button>
-                <button class="filter-btn" data-filter="Juegos" type="button">Juegos</button>
-                <button class="filter-btn" data-filter="3D" type="button">3D</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="vault-table-wrap">
-            <table class="vault-table">
-              <thead>
-                <tr>
-                  <th>Recurso</th>
-                  <th>Categoría</th>
-                  <th>Formatos</th>
-                  <th>Peso</th>
-                  <th>Alojamiento</th>
-                  <th>Permiso</th>
-                  <th class="text-right">Acción</th>
-                </tr>
-              </thead>
-              <tbody id="resourcesTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- HABILIDADES & PIPELINE (EN EL ORDEN EXACTO SOLICITADO)               -->
+    <!-- HABILIDADES & PIPELINE                                               -->
     <!-- =================================================================== -->
     <section class="section" id="skills">
       <div class="container">
@@ -376,14 +300,14 @@
               <li>Prototipos y builds en WebGL (Unity), Construct y Unreal</li>
               <li>Modelado y acabado en Blender, Maya y Texturizado PBR</li>
             </ul>
-            <a href="#contacto" class="btn btn-primary full-width">Trabajemos juntos ↗</a>
+            <a href="#contacto" class="btn btn-primary full-width">Contactarme ahora ↗</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- CONTACTO + TERMINAL PING                                             -->
+    <!-- CONTACTO DIRECTO (SIN FORMULARIO: TELÉFONO, WHATSAPP, CORREO, DRIVE) -->
     <!-- =================================================================== -->
     <section class="section" id="contacto">
       <div class="container">
@@ -392,48 +316,18 @@
             <span class="section-eyebrow">CONTACTO DIRECTO</span>
             <h2 class="section-title">Construyamos algo <span class="gradient-text">increíble</span></h2>
             <p class="section-subtitle">
-              ¿Tienes una idea de app, necesitas assets 3D o quieres colaborar en un juego? Escríbeme directo o copia mi correo en un clic.
+              ¿Tienes una idea de app, necesitas assets 3D o quieres colaborar en un juego? Escríbeme directo por WhatsApp, teléfono o correo.
             </p>
 
-            <div class="copy-email-box">
-              <span class="mono-cmd" id="emailDisplay">tu.correo@ejemplo.com</span>
-              <button class="btn btn-sm btn-glass" id="copyEmailBtn" type="button">Copiar correo</button>
-            </div>
-
             <div class="ping-terminal">
-              <div class="ping-line"><span class="prompt">$</span> ping alejo.dev --status</div>
-              <div class="ping-line muted">Conectando con servidor creativo...</div>
-              <div class="ping-line success">✓ Respuesta habitual: &lt; 24 horas</div>
-              <div class="ping-line muted">Listo para freelance, estudios o colaboraciones.<span class="typed-cursor">_</span></div>
+              <div class="ping-line"><span class="prompt">$</span> ping alejo.dev --contact</div>
+              <div class="ping-line muted">Canales directos activos...</div>
+              <div class="ping-line success">✓ WhatsApp · Teléfono · Correo · Drive</div>
+              <div class="ping-line muted">Respuesta habitual: &lt; 24 horas.<span class="typed-cursor">_</span></div>
             </div>
           </div>
 
-          <form class="contact-form" id="contactForm">
-            <div class="form-row">
-              <div class="field">
-                <label for="cName">Nombre</label>
-                <input id="cName" type="text" required placeholder="Ej. Laura Gómez" />
-              </div>
-              <div class="field">
-                <label for="cType">Tipo de proyecto</label>
-                <select id="cType">
-                  <option value="Aplicación Web / Kotlin">Aplicación Web / Kotlin</option>
-                  <option value="Videojuego (Unity WebGL / Construct / Unreal)">Videojuego (WebGL / Construct / Unreal)</option>
-                  <option value="Modelo / Entorno 3D (Blender / Maya)">Modelo / Entorno 3D (Blender / Maya)</option>
-                  <option value="Oferta laboral / Otro">Oferta laboral / Otro</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="cEmail">Tu correo</label>
-              <input id="cEmail" type="email" required placeholder="nombre@empresa.com" />
-            </div>
-            <div class="field">
-              <label for="cMessage">Mensaje</label>
-              <textarea id="cMessage" rows="4" required placeholder="Cuéntame brevemente qué necesitas construir o qué recurso buscas..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary full-width">Enviar mensaje ↗</button>
-          </form>
+          <div class="contact-channels-grid" id="contactChannelsGrid"></div>
         </div>
       </div>
     </section>
@@ -446,50 +340,12 @@
         <a href="#apps">Apps</a>
         <a href="#juegos">Juegos</a>
         <a href="#tres-d">3D</a>
-        <a href="#recursos">Recursos</a>
+        <a href="#skills">Skills</a>
+        <a href="#contacto">Contacto</a>
         <a href="#inicio" class="back-top">↑ Arriba</a>
       </div>
     </div>
   </footer>
-
-  <!-- MODAL DE DETALLE + INSPECTOR 3D -->
-  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
-    <div class="modal-card glass-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button class="modal-close" id="modalCloseBtn" aria-label="Cerrar ventana">&times;</button>
-
-      <div class="modal-grid">
-        <div class="modal-visual">
-          <div class="modal-stage" id="modalVisualStage"></div>
-          <div class="modal-3d-controls" id="modal3dControls" hidden>
-            <button class="chip-btn active" id="modalModeSolid" type="button">Sólido</button>
-            <button class="chip-btn" id="modalModeWire" type="button">Wireframe</button>
-            <button class="chip-btn" id="modalAutoRotate" type="button">Auto-giro: ON</button>
-          </div>
-        </div>
-
-        <div class="modal-info">
-          <div class="modal-badges" id="modalBadges"></div>
-          <h3 id="modalTitle">Título del Proyecto</h3>
-          <p class="modal-summary" id="modalSummary"></p>
-
-          <div class="modal-breakdown">
-            <div class="bd-item">
-              <span class="bd-label">Reto / Problema</span>
-              <p id="modalProblem"></p>
-            </div>
-            <div class="bd-item">
-              <span class="bd-label">Solución &amp; Mi Rol</span>
-              <p id="modalSolution"></p>
-            </div>
-          </div>
-
-          <div class="modal-specs" id="modalSpecs"></div>
-          <div class="modal-stack" id="modalStack"></div>
-          <div class="modal-actions" id="modalActions"></div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
