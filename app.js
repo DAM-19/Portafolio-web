@@ -504,6 +504,7 @@
           src="${esc(src || "")}"
           alt="${esc(title)}"
           loading="lazy"
+          onload="if (this.naturalWidth && this.naturalHeight && (this.naturalWidth / this.naturalHeight) <= 1.25) { this.classList.add('is-square-logo'); }"
           onerror="this.hidden=true; this.nextElementSibling.hidden=true; this.parentElement.querySelector('.card-media-fallback').hidden=false;"
         />
         <div class="card-media-scrim"></div>

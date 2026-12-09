@@ -881,6 +881,12 @@ body[data-bg-mode="aurora"] .bg-aurora-layer {
   transition: transform 0.4s ease;
 }
 
+.card-media-img.is-square-logo {
+  object-fit: contain;
+  padding: 2.35rem 1.25rem 0.9rem;
+  background: radial-gradient(circle at center, rgba(34, 211, 238, 0.08), rgba(4, 8, 18, 0.96) 78%);
+}
+
 .project-card:hover .card-media-img {
   transform: scale(1.04);
 }
