@@ -95,56 +95,57 @@
       {
         name: "GitHub",
         cat: "Dev",
-        color: "#e2e8f0",
-        svg: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.15v3.19c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`
+        color: "#f8fafc",
+        svg: `<svg fill="#ffffff" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`
       },
       {
         name: "Kotlin",
         cat: "Apps",
-        color: "#a855f7",
-        svg: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h18L12 12l9 9H3V3Z" fill="url(#ktGrad)"/><defs><linearGradient id="ktGrad" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse"><stop stop-color="#7F52FF"/><stop offset="0.55" stop-color="#C711E1"/><stop offset="1" stop-color="#E44857"/></linearGradient></defs></svg>`
+        color: "#c026d3",
+        svg: `<svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="kotlinBrandGrad" x1="500.003" x2="-.097" y1="579.106" y2="1079.206" gradientTransform="translate(15.534 -96.774) scale(.1939)" gradientUnits="userSpaceOnUse"><stop offset=".003" stop-color="#e44857"/><stop offset=".469" stop-color="#c711e1"/><stop offset="1" stop-color="#7f52ff"/></linearGradient></defs><path fill="url(#kotlinBrandGrad)" d="M112.484 112.484H15.516V15.516h96.968L64 64Zm0 0"/></svg>`
       },
       {
         name: "HTML / CSS / JS",
         cat: "Web",
-        color: "#38bdf8",
-        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="13.5" y1="5" x2="10.5" y2="19"/></svg>`
+        color: "#f59e0b",
+        isTrio: true,
+        svg: `<span class="logo-trio" aria-hidden="true"><svg viewBox="0 0 128 128"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#fff" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg><svg viewBox="0 0 128 128"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z"/><path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z"/><path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/></svg><svg viewBox="0 0 128 128"><rect x="4" y="4" width="120" height="120" rx="14" fill="#F0DB4F"/><path fill="#323330" d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949-4.688 2.713-4.688 2.713-9.508 5.485 1.143 2.499 2.344 3.63 4.26 5.795 9.068 9.198 31.76 8.746 35.83-5.176.165-.478 1.261-3.666.38-8.581zM69.462 58.943H57.753l-.048 30.272c0 6.438.333 12.34-.714 14.149-1.713 3.558-6.152 3.117-8.175 2.427-2.059-1.012-3.106-2.451-4.319-4.485-.333-.584-.583-1.036-.667-1.071l-9.52 5.83c1.583 3.249 3.915 6.069 6.902 7.901 4.462 2.678 10.459 3.499 16.731 2.059 4.082-1.189 7.604-3.652 9.448-7.401 2.666-4.915 2.094-10.864 2.07-17.444.06-10.735.001-21.468.001-32.237z"/></svg></span>`
       },
       {
         name: "Unity WebGL",
         cat: "Juegos",
-        color: "#94a3b8",
-        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2.5 20.5 7.3 20.5 16.7 12 21.5 3.5 16.7 3.5 7.3"/><polyline points="3.5 7.3 12 12 20.5 7.3"/><line x1="12" y1="12" x2="12" y2="21.5"/></svg>`
+        color: "#cbd5e1",
+        svg: `<svg fill="#ffffff" viewBox="0 0 24 24" aria-hidden="true"><path d="m12.9288 4.2939 3.7997 2.1929c.1366.077.1415.2905 0 .3675l-4.515 2.6076a.4192.4192 0 0 1-.4246 0L7.274 6.8543c-.139-.0745-.1415-.293 0-.3675l3.7972-2.193V0L1.3758 5.5977V16.793l3.7177-2.1456v-4.3858c-.0025-.1565.1813-.2682.318-.1838l4.5148 2.6076a.4252.4252 0 0 1 .2136.3676v5.2127c.0025.1565-.1813.2682-.3179.1838l-3.7996-2.1929-3.7178 2.1457L12 24l9.6954-5.5977-3.7178-2.1457-3.7996 2.1929c-.1341.082-.3229-.0248-.3179-.1838V13.053c0-.1565.087-.2956.2136-.3676l4.5149-2.6076c.134-.082.3228.0224.3179.1838v4.3858l3.7177 2.1456V5.5977L12.9288 0Z"/></svg>`
       },
       {
         name: "Construct",
         cat: "2D Engine",
-        color: "#22d3ee",
-        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>`
+        color: "#29E2A8",
+        svg: `<svg fill="#29E2A8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.392 0c-6.752 0-12 5.498-12 12 0 6.574 5.313 12 12 12 4.283 0 8.087-2.254 10.217-5.704a.571.571 0 0 0-.2-.795l-5.55-3.204a.572.572 0 0 0-.76.177 4.453 4.453 0 0 1-3.707 1.983c-2.458 0-4.458-2-4.458-4.457 0-2.458 2-4.457 4.458-4.457 1.491 0 2.877.741 3.707 1.983a.571.571 0 0 0 .76.177l5.55-3.204a.571.571 0 0 0 .2-.795A11.998 11.998 0 0 0 12.392 0zm0 3.527c3.048 0 5.72 1.61 7.213 4.026l-2.99 1.726c-.037.021-.085.013-.108-.026a4.942 4.942 0 0 0-4.115-2.2A4.953 4.953 0 0 0 7.445 12c0 .9.241 1.745.663 2.473l-2.342 1.353a.327.327 0 0 0-.112.458 7.977 7.977 0 0 0 6.738 3.7 7.978 7.978 0 0 0 6.789-3.781l2.983 1.722a.08.08 0 0 1 .028.113 11.447 11.447 0 0 1-9.8 5.472C6.045 23.51.882 18.346.882 12c0-2.095.562-4.06 1.544-5.754l2.35 1.356c.15.088.345.04.439-.11a8.467 8.467 0 0 1 7.177-3.966zM22.965 8.95a.666.666 0 0 0-.336.088l-4.149 2.395a.654.654 0 0 0 0 1.131l4.149 2.396c.434.25.98-.064.98-.566v-4.79a.655.655 0 0 0-.644-.654zm-.663 1.785v2.528L20.112 12z"/></svg>`
       },
       {
         name: "Unreal",
         cat: "3D / Juegos",
         color: "#60a5fa",
-        svg: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.7"/><path d="M8.8 7.5v6.2c0 1.8 1.3 2.9 3.2 2.9s3.2-1.1 3.2-2.9V7.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`
+        svg: `<svg fill="#f8fafc" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg>`
       },
       {
         name: "Blender",
         cat: "3D / Motion",
-        color: "#fb923c",
-        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="13.5" cy="13.5" r="5"/><circle cx="13.5" cy="13.5" r="1.9" fill="#38bdf8" stroke="none"/><path d="M10.5 9.4 5 5.5M8.5 13.5H3.5M9.5 16.8l-4 3.2"/></svg>`
+        color: "#e87500",
+        svg: `<svg viewBox="0 0 128 128" aria-hidden="true"><circle cx="83.6" cy="70.5" r="22" fill="#ffffff"/><path d="M66.332 70.032c.24-4.242 2.327-7.987 5.485-10.634 3.094-2.602 7.248-4.193 11.809-4.193 4.537 0 8.69 1.59 11.78 4.193 3.163 2.647 5.237 6.392 5.485 10.634.24 4.35-1.523 8.41-4.605 11.417-3.158 3.05-7.627 4.977-12.66 4.977-5.037 0-9.526-1.915-12.664-4.977-3.094-3.006-4.853-7.044-4.606-11.397zm0 0" fill="#235785"/><path d="M39.245 79.002c.028 1.66.564 4.89 1.36 7.404 1.682 5.336 4.537 10.273 8.49 14.599 4.062 4.465 9.074 8.055 14.85 10.61 6.073 2.67 12.665 4.037 19.505 4.037 6.84-.009 13.432-1.4 19.504-4.102 5.776-2.582 10.79-6.168 14.85-10.657 3.974-4.374 6.82-9.307 8.491-14.647a37 37 0 001.595-8.163c.208-2.69.12-5.405-.263-8.12a37.535 37.535 0 00-5.417-14.714c-2.574-4.15-5.916-7.76-9.89-10.813l.012-.004-39.955-30.506c-.036-.028-.068-.056-.104-.08-2.619-2.002-7.044-1.994-9.91.008-2.914 2.031-3.25 5.385-.656 7.496l-.012.008 16.682 13.484-50.789.051h-.068c-4.197.004-8.239 2.739-9.03 6.213-.82 3.521 2.035 6.46 6.412 6.46l-.008.016 25.736-.048L4.58 82.524c-.056.044-.12.088-.176.132C.069 85.95-1.33 91.446 1.4 94.9c2.778 3.522 8.666 3.546 13.047.02L39.505 74.51s-.368 2.758-.336 4.397zm64.56 9.219c-5.168 5.228-12.416 8.21-20.227 8.21-7.831.012-15.079-2.918-20.248-8.142-2.526-2.559-4.377-5.473-5.528-8.591a22.202 22.202 0 01-1.271-9.602 22.446 22.446 0 012.778-9.039c1.507-2.714 3.59-5.18 6.14-7.267 5.033-4.058 11.42-6.28 18.1-6.28 6.709-.008 13.097 2.174 18.13 6.236 2.55 2.075 4.625 4.529 6.14 7.243a22.302 22.302 0 012.774 9.043 22.313 22.313 0 01-1.271 9.598c-1.147 3.142-3.002 6.056-5.533 8.615zm0 0" fill="#e87500"/></svg>`
       },
       {
         name: "Maya",
         cat: "3D Pipeline",
-        color: "#2dd4bf",
-        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 19V5l5.5 7.5L12 8.5l3 4L20.5 5v14"/><path d="M3.5 19l5.5-6.5M20.5 19l-5.5-6.5"/></svg>`
+        color: "#079EA0",
+        svg: `<svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="maya-original-a" gradientUnits="userSpaceOnUse" x1="100.777" y1="85.094" x2="86.576" y2="91.058"><stop offset=".09" stop-color="#1A5964"/><stop offset=".3" stop-color="#137078"/><stop offset=".5" stop-color="#0E8085"/><stop offset=".66" stop-color="#0C858A"/><stop offset="1" stop-color="#0A8B8F"/></linearGradient><linearGradient id="maya-original-b" gradientUnits="userSpaceOnUse" x1="99.581" y1="56.123" x2="130.166" y2="75.523"><stop offset="0" stop-color="#079EA0"/><stop offset=".43" stop-color="#14878E"/><stop offset="1" stop-color="#256A77"/></linearGradient><linearGradient id="maya-original-c" gradientUnits="userSpaceOnUse" x1="112" y1="16.835" x2="112" y2="120.497"><stop offset="0" stop-color="#B4B4B4"/><stop offset=".8" stop-color="#03ABAB"/><stop offset="1" stop-color="#137980"/></linearGradient><linearGradient id="maya-original-d" gradientUnits="userSpaceOnUse" x1="59.349" y1="57.417" x2="135.485" y2="42.575"><stop offset="0" stop-color="#0F5D64"/><stop offset=".1" stop-color="#097A7E"/><stop offset=".23" stop-color="#049395"/><stop offset=".34" stop-color="#01A3A3"/><stop offset=".43" stop-color="#00A8A8"/><stop offset="1" stop-color="#4EBCC1"/></linearGradient><linearGradient id="maya-original-e" gradientUnits="userSpaceOnUse" x1="-10.003" y1="72.033" x2="26.772" y2="50.748"><stop offset="0" stop-color="#00A9A9"/><stop offset=".65" stop-color="#049496"/><stop offset="1" stop-color="#088286"/></linearGradient><linearGradient id="maya-original-f" gradientUnits="userSpaceOnUse" x1="2.06" y1="91.643" x2="32.014" y2="89.985"><stop offset="0" stop-color="#20626E"/><stop offset="1" stop-color="#069D9F"/></linearGradient><linearGradient id="maya-original-g" gradientUnits="userSpaceOnUse" x1="41.036" y1="5.266" x2="36.336" y2="101.578"><stop offset="0" stop-color="#99CBD2"/><stop offset=".9" stop-color="#498F93"/><stop offset="1" stop-color="#2E7B7D"/></linearGradient></defs><path fill="url(#maya-original-a)" d="M98 121h3V49l-6 9v56l3 7z"/><path fill="url(#maya-original-b)" d="M98 121V51l23-44h5v54l-22 60h-6"/><path fill="url(#maya-original-c)" d="M126 121H98c2.9-5.7 14.1-29.2 19-48 8.5-33.1 9-58 9-58v106z"/><path fill="url(#maya-original-d)" d="M126 7H89L63 69l11 30h1c.4 0 1-.3 2-2 4.1-7.6 49-90 49-90z"/><path fill="url(#maya-original-e)" d="M2 121.7l3-.7 27-49V56L5 9 2 7.4v114.3z"/><path fill="url(#maya-original-f)" d="M32 59.1c-2.3 6.9-7.9 23.6-13.6 34.3C8.2 113 2 121.7 2 121.7s23.7 2 30-5.7V60v-.9z"/><path fill="url(#maya-original-g)" d="M52 97c1 1.8 1.6 2 2 2h21c.2-.2.4-.4.4-.7-.1-.4-.2-.9-.4-1.3L38 4 2 7.4S47.7 89.2 52 97z"/></svg>`
       },
       {
         name: "Texturizado",
         cat: "PBR / Shaders",
         color: "#f472b6",
-        svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 10h16.4M3.8 14h16.4M12 3.5a11 11 0 0 1 0 17M12 3.5a11 11 0 0 0 0 17"/></svg>`
+        svg: `<svg viewBox="0 0 128 128" aria-hidden="true"><defs><radialGradient id="pbrBallGrad" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#fdf4ff"/><stop offset="28%" stop-color="#ec4899"/><stop offset="68%" stop-color="#6366f1"/><stop offset="100%" stop-color="#0f172a"/></radialGradient><clipPath id="pbrClip"><circle cx="64" cy="64" r="54"/></clipPath></defs><circle cx="64" cy="64" r="54" fill="url(#pbrBallGrad)"/><g clip-path="url(#pbrClip)" opacity="0.32" fill="none" stroke="#ffffff" stroke-width="2.5"><ellipse cx="64" cy="64" rx="54" ry="22"/><ellipse cx="64" cy="64" rx="22" ry="54"/><line x1="10" y1="64" x2="118" y2="64"/></g><ellipse cx="44" cy="39" rx="15" ry="9" transform="rotate(-25 44 39)" fill="#ffffff" opacity="0.48"/></svg>`
       }
     ];
 
@@ -181,7 +182,7 @@
             .map(
               (tool) => `
             <div class="tool-logo-tile" style="--tool-color: ${tool.color}" title="${esc(tool.name)} · ${esc(tool.cat)}">
-              <span class="tool-logo-icon">${tool.svg}</span>
+              <span class="tool-logo-icon${tool.isTrio ? " is-trio" : ""}">${tool.svg}</span>
               <span class="tool-logo-meta">
                 <span class="tool-logo-name">${esc(tool.name)}</span>
                 <span class="tool-logo-cat">${esc(tool.cat)}</span>

@@ -899,10 +899,10 @@ body[data-bg-mode="aurora"] .bg-aurora-layer {
 .tool-logo-tile {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.68rem 0.78rem;
+  gap: 0.72rem;
+  padding: 0.62rem 0.75rem;
   border-radius: 12px;
-  background: rgba(6, 13, 27, 0.82);
+  background: rgba(6, 13, 27, 0.86);
   border: 1px solid rgba(56, 189, 248, 0.14);
   transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
 }
@@ -910,22 +910,55 @@ body[data-bg-mode="aurora"] .bg-aurora-layer {
 .tool-logo-tile:hover {
   transform: translateY(-2px);
   border-color: var(--tool-color, var(--cyan));
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
 }
 
 .tool-logo-icon {
-  width: 24px;
-  height: 24px;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: var(--tool-color, var(--cyan));
   flex-shrink: 0;
+  transition: transform var(--transition), background var(--transition), border-color var(--transition);
+}
+
+.tool-logo-tile:hover .tool-logo-icon {
+  transform: scale(1.06);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--tool-color, var(--cyan));
 }
 
 .tool-logo-icon svg {
   width: 100%;
   height: 100%;
+  display: block;
+}
+
+.tool-logo-icon.is-trio {
+  width: 48px;
+  padding: 5px 4px;
+}
+
+.logo-trio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-trio svg {
+  width: 17px;
+  height: 17px;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75));
+}
+
+.logo-trio svg + svg {
+  margin-left: -4px;
 }
 
 .tool-logo-meta {
