@@ -36,7 +36,7 @@ window.PORTFOLIO_DATA = {
       whatsappHandle: "@alejo_mg_31",
       whatsappUrl: "https://wa.me/573053012172"
     },
-    cvUrl: "https://drive.google.com/drive/folders/1plWdp8OBj9wxQaaOiN7G29P3MsEDaiwu?usp=drive_link",
+    cvUrl: "https://canva.link/0pc8pk1luulmfwa",
     driveFolder: {
       label: "Carpeta Google Drive (Solo lectura)",
       sublabel: "Todo el portafolio, builds, assets y demás",
@@ -83,7 +83,7 @@ window.PORTFOLIO_DATA = {
     {
       id: "app-configurator",
       title: "Compostot - Estaciones para perros",
-      status: "LIVE",
+      status: "PROTOTIPO",
       statusType: "beta",
       category: "Prototipo Android",
       image: "assets/apps/compostot.jpg",
@@ -101,7 +101,7 @@ window.PORTFOLIO_DATA = {
     {
       id: "game-neon-drift",
       title: "Business Hub",
-      status: "WEBGL PLAYABLE",
+      status: "WEBGL JUGABLE",
       statusType: "live",
       genre: "Civilization",
       engine: "Unity WebGL",
@@ -110,33 +110,33 @@ window.PORTFOLIO_DATA = {
         "Prototipo de manejo empresarial tipo civilization exportado a WebGL para jugar directo en navegador.",
       role: "Game Design · Programación · Entorno 3D",
       stack: ["Unity WebGL", "C#", "Blender", "Material slots"],
-      playUrl: "https://karts-game-web.netlify.app/"
+      playUrl: "https://business-hub-game.netlify.app/"
     },
     {
       id: "game-construct-rush",
       title: "Sector Zero: Breach",
-      status: "JUGABLE",
+      status: "WEBGL JUGABLE",
       statusType: "live",
       genre: "Plataformas / Acción 2D",
       engine: "Construct",
       image: "assets/games/sector-zero.jpg",
       summary:
-        "Juego ágil en 2D con mecánicas de dash, enemigos por patrones y niveles rápidos.",
+        " Videojuego de carreras 2D con varios poderes y mapas hecho a mano listo para cualquier plataforma.",
       role: "Diseño de niveles · Lógica · UI",
       stack: ["Construct", "HTML5 Export", "Game Feel"],
-      playUrl: "https://business-hub-game.netlify.app/"
+      playUrl: "https://karts-game-web.netlify.app/"
     },
     {
       id: "game-echo-ruins",
-      title: "En construcción...",
-      status: "DEMO v0.4",
+      title: "Mirrorware",
+      status: "G-Develop JUGABLE",
       statusType: "beta",
       genre: "Exploración / Atmosférico",
       engine: "Unreal Engine",
       image: "assets/games/en-construccion.jpg",
       summary:
-        "Vertical slice enfocado en iluminación cinematográfica, entornos modulares y acertijos espaciales.",
-      role: "Level Design · Lighting · Entorno 3D",
+        " Videojuegos tematizados centrados en la ciberseguridad Con una historia hay varios niveles para jugar.",
+      role: "Diseño de niveles · 2D · Historia",
       stack: ["Unreal Engine", "Blueprints", "Blender"],
       playUrl: "https://gd.games/games/e5e2e696-5102-4ddf-982b-de6d01054746"
     }
@@ -190,7 +190,7 @@ window.PORTFOLIO_DATA = {
       software: "Blender · Texturizado Atlas",
       video: "assets/videos/mesa-impresion-3d.mp4",
       summary:
-        "Múltiples piezas hechas con el fin de hacer una mesa para portátil como producto de negocio.",
+        " Entorno completo que podría ser parte del nivel de un vídeojuego en 3D con texturas simples y avanzadas.",
       stack: ["Blender", "Texture Atlas", "FBX", "Texturizado"],
       demoUrl: "https://drive.google.com/drive/folders/13X927G1G7xKozLQNS2xIhHCOrqyaqHrb?usp=drive_link"
     }
