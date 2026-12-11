@@ -45,11 +45,20 @@
         <a href="#apps" class="nav-link">Apps</a>
         <a href="#juegos" class="nav-link">Juegos</a>
         <a href="#tres-d" class="nav-link">3D</a>
+        <a href="#animaciones" class="nav-link">Animación 2D</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#sobre-mi" class="nav-link">Sobre mí</a>
       </nav>
 
       <div class="nav-actions">
+        <button
+          class="chip-btn bg-switch-btn"
+          id="scrollThemeToggle"
+          type="button"
+          title="Experimento: cambiar colores de fondo y acentos al hacer scroll"
+        >
+          Color: ON
+        </button>
         <button
           class="chip-btn bg-switch-btn"
           id="bgModeToggle"
@@ -103,7 +112,7 @@
             <div class="hero-cta-row">
               <a href="#apps" class="btn btn-primary">Explorar Proyectos ↗</a>
               <a href="#contacto" class="btn btn-glass">Contacto Directo</a>
-              <a href="#" class="btn btn-outline" id="cvLink" target="_blank" rel="noopener noreferrer">Ver CV / Drive ↗</a>
+              <a href="#" class="btn btn-outline" id="cvLink" target="_blank" rel="noopener noreferrer">Ver CV ↗</a>
             </div>
 
             <!-- Única red inicial: Carpeta Google Drive Solo Lectura -->
@@ -235,6 +244,25 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- 4. ANIMACIÓN 2D (Estructura distinta: Collage Continuo GIF Loop)     -->
+    <!-- =================================================================== -->
+    <section class="section" id="animaciones">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">04 · MOTION 2D &amp; COLLAGE CONTINUO</span>
+            <h2 class="section-title">Animación 2D</h2>
+            <p class="section-subtitle">
+              Collage de piezas en reproducción infinita estilo GIF adaptadas a su formato real (1 vertical 9:16 y 5 panorámicas).
+            </p>
+          </div>
+        </div>
+
+        <div class="reel-collage" id="animationsReelGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- HABILIDADES & PIPELINE                                               -->
     <!-- =================================================================== -->
     <section class="section" id="skills">
@@ -340,6 +368,7 @@
         <a href="#apps">Apps</a>
         <a href="#juegos">Juegos</a>
         <a href="#tres-d">3D</a>
+        <a href="#animaciones">Animación 2D</a>
         <a href="#skills">Skills</a>
         <a href="#contacto">Contacto</a>
         <a href="#inicio" class="back-top">↑ Arriba</a>

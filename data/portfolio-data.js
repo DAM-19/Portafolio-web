@@ -30,11 +30,11 @@ window.PORTFOLIO_DATA = {
     // Actualiza aquí tu número real y @ de WhatsApp
     contact: {
       email: "alejomartin9508@gmail.com",
-      phoneDisplay: "+57 300 000 0000",
-      phoneHref: "tel:+573000000000",
-      whatsappLabel: "+57 300 000 0000",
-      whatsappHandle: "@tu_usuario_wa",
-      whatsappUrl: "https://wa.me/573000000000"
+      phoneDisplay: "+57 3053012172",
+      phoneHref: "tel:+573053012172",
+      whatsappLabel: "+57 3053012172",
+      whatsappHandle: "@alejo_mg_31",
+      whatsappUrl: "https://wa.me/573053012172"
     },
     cvUrl: "https://drive.google.com/drive/folders/1plWdp8OBj9wxQaaOiN7G29P3MsEDaiwu?usp=drive_link",
     driveFolder: {
@@ -47,7 +47,9 @@ window.PORTFOLIO_DATA = {
       { value: "04+", label: "Juegos & WebGL" },
       { value: "15+", label: "Escenas & Piezas 3D" },
       { value: "1 Click", label: "Acceso en Drive" }
-    ]
+    ],
+    consolidatedProjects: "25+",
+    consolidatedLabel: "Proyectos, Apps, Juegos & Piezas 3D"
   },
 
   // --------------------------------------------------------------------------
@@ -71,7 +73,7 @@ window.PORTFOLIO_DATA = {
       title: "Valcore - Inventario y ventas",
       status: "PUBLICADA",
       statusType: "live",
-      category: "Android / Kotlin",
+      category: "Android / IOS",
       image: "assets/apps/valcore.jpg",
       summary:
         "Gestiona inventario, ventas, cotizaciones y empleados en un solo lugar.",
@@ -83,12 +85,12 @@ window.PORTFOLIO_DATA = {
       title: "Compostot - Estaciones para perros",
       status: "LIVE",
       statusType: "beta",
-      category: "Android App",
+      category: "Prototipo Android",
       image: "assets/apps/compostot.jpg",
       summary:
         "Prototipo de una app que conectaría estaciones con productos para perros en parques con usuarios.",
       stack: ["Prototipo", "App", "Github", "Responsive"],
-      demoUrl: "https://play.google.com/store"
+      demoUrl: "https://drive.google.com/file/d/1mBBKu_4PMurBMWs_EItvU53eXEV1scJr/view?usp=sharing"
     }
   ],
 
@@ -108,7 +110,7 @@ window.PORTFOLIO_DATA = {
         "Prototipo de manejo empresarial tipo civilization exportado a WebGL para jugar directo en navegador.",
       role: "Game Design · Programación · Entorno 3D",
       stack: ["Unity WebGL", "C#", "Blender", "Material slots"],
-      playUrl: "https://drive.google.com/"
+      playUrl: "https://karts-game-web.netlify.app/"
     },
     {
       id: "game-construct-rush",
@@ -122,7 +124,7 @@ window.PORTFOLIO_DATA = {
         "Juego ágil en 2D con mecánicas de dash, enemigos por patrones y niveles rápidos.",
       role: "Diseño de niveles · Lógica · UI",
       stack: ["Construct", "HTML5 Export", "Game Feel"],
-      playUrl: "https://drive.google.com/"
+      playUrl: "https://business-hub-game.netlify.app/"
     },
     {
       id: "game-echo-ruins",
@@ -136,7 +138,7 @@ window.PORTFOLIO_DATA = {
         "Vertical slice enfocado en iluminación cinematográfica, entornos modulares y acertijos espaciales.",
       role: "Level Design · Lighting · Entorno 3D",
       stack: ["Unreal Engine", "Blueprints", "Blender"],
-      playUrl: "https://drive.google.com/"
+      playUrl: "https://gd.games/games/e5e2e696-5102-4ddf-982b-de6d01054746"
     }
   ],
 
@@ -195,7 +197,55 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 4. HABILIDADES Y PIPELINE — EN EL ORDEN EXACTO SOLICITADO
+  // 4. ANIMACIÓN 2D / REEL COLLAGE (Carpeta assets/videos/animacion/)
+  // --------------------------------------------------------------------------
+  animations: [
+    {
+      id: "anim-comp-general",
+      title: "Composición General",
+      tag: "Motion Graphics",
+      video: "assets/videos/animacion/Comp GENERAL.mp4",
+      caption: "Composición general con transiciones y ritmo visual."
+    },
+    {
+      id: "anim-controles",
+      title: "Controles & Efectos",
+      tag: "VFX / UI Motion",
+      video: "assets/videos/animacion/Controles effects.mp4",
+      caption: "Animación de interfaz, controles y efectos visuales."
+    },
+    {
+      id: "anim-doxing",
+      title: "Pieza Doxing",
+      tag: "Edición & Motion",
+      video: "assets/videos/animacion/DOXING.mp4",
+      caption: "Animación tipográfica y montaje dinámico."
+    },
+    {
+      id: "anim-audifonos",
+      title: "Publicidad Audífonos",
+      tag: "Comercial / Producto",
+      video: "assets/videos/animacion/AUDIFONOS PUBLICIDAD.mp4",
+      caption: "Pieza publicitaria animada enfocada en producto."
+    },
+    {
+      id: "anim-huida",
+      title: "Donde Termina la Huida",
+      tag: "Narrativa / Escena",
+      video: "assets/videos/animacion/VIDEASO DONDE TERMINA LA HUIDA.mp4",
+      caption: "Secuencia animada y montaje audiovisual."
+    },
+    {
+      id: "anim-minecraft",
+      title: "Trailer Minecraft Dungeons",
+      tag: "Trailer / Edición",
+      video: "assets/videos/animacion/MINECRAFT DUNGEONS TRAILER.mp4",
+      caption: "Edición de ritmo, cortes e impacto estilo tráiler."
+    }
+  ],
+
+  // --------------------------------------------------------------------------
+  // 5. HABILIDADES Y PIPELINE — EN EL ORDEN EXACTO SOLICITADO
   // --------------------------------------------------------------------------
   skills: [
     {
