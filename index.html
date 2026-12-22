@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261222" />
 </head>
 <body data-bg-mode="constellation">
   <!-- Fondo dinámico en Canvas (Constelación / Malla Cyber / Aurora) -->
@@ -45,7 +45,8 @@
         <a href="#apps" class="nav-link">Apps</a>
         <a href="#juegos" class="nav-link">Juegos</a>
         <a href="#tres-d" class="nav-link">3D</a>
-        <a href="#animaciones" class="nav-link">Animación 2D</a>
+        <a href="#animaciones" class="nav-link">Animación 2D y Montaje</a>
+        <a href="#branding" class="nav-link">Ilustración</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#sobre-mi" class="nav-link">Sobre mí</a>
       </nav>
@@ -165,15 +166,15 @@
           </div>
         </div>
 
-        <!-- Bento Dock Inferior: Métricas + Terminal JSON -->
+        <!-- Bento Dock Inferior: Stack Visual + Competencias Clave -->
         <div class="hero-bottom-dock reveal">
           <div class="glass-card dock-stats" id="heroStatsGrid"></div>
-          <div class="glass-card dock-terminal">
+          <div class="glass-card dock-competencies">
             <div class="terminal-top">
-              <span class="mono-cmd">$ cat perfil.json</span>
-              <span class="tag-pill">JSON</span>
+              <span class="mono-cmd">COMPETENCIAS CLAVE · VALOR EN EQUIPO</span>
+              <span class="tag-pill">PERFIL</span>
             </div>
-            <pre class="code-preview" id="profileJsonBlock"></pre>
+            <div class="key-skills-list" id="heroKeySkills"></div>
           </div>
         </div>
       </div>
@@ -244,21 +245,40 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. ANIMACIÓN 2D (Estructura distinta: Collage Continuo GIF Loop)     -->
+    <!-- 4. ANIMACIÓN 2D Y MONTAJE (Collage Continuo GIF Loop)               -->
     <!-- =================================================================== -->
     <section class="section" id="animaciones">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="section-eyebrow">04 · MOTION 2D &amp; COLLAGE CONTINUO</span>
-            <h2 class="section-title">Animación 2D</h2>
+            <span class="section-eyebrow">04 · MOTION 2D, EDICIÓN &amp; MONTAJE</span>
+            <h2 class="section-title">Animación 2D y Montaje</h2>
             <p class="section-subtitle">
-              Collage de piezas en reproducción infinita estilo GIF adaptadas a su formato real (1 vertical 9:16 y 5 panorámicas).
+              Collage en reproducción continua estilo GIF adaptado al formato de cada pieza, cerrando con el comercial destacado de audífonos.
             </p>
           </div>
         </div>
 
         <div class="reel-collage" id="animationsReelGrid"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. ILUSTRACIÓN Y BRANDING (Caso editorial + enlace PDF Drive)       -->
+    <!-- =================================================================== -->
+    <section class="section" id="branding">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-eyebrow">05 · ILUSTRACIÓN VECTORIAL &amp; BRANDING</span>
+            <h2 class="section-title">Ilustración y Branding</h2>
+            <p class="section-subtitle">
+              Exploración de forma, color, proporción, tipografía y aplicación sobre mockups de productos reales.
+            </p>
+          </div>
+        </div>
+
+        <div class="branding-showcase reveal" id="brandingShowcase"></div>
       </div>
     </section>
 
@@ -368,7 +388,8 @@
         <a href="#apps">Apps</a>
         <a href="#juegos">Juegos</a>
         <a href="#tres-d">3D</a>
-        <a href="#animaciones">Animación 2D</a>
+        <a href="#animaciones">Animación 2D y Montaje</a>
+        <a href="#branding">Ilustración y Branding</a>
         <a href="#skills">Skills</a>
         <a href="#contacto">Contacto</a>
         <a href="#inicio" class="back-top">↑ Arriba</a>
@@ -378,7 +399,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/portfolio-data.js"></script>
-  <script src="app.js"></script>
+  <script src="data/portfolio-data.js?v=20261222"></script>
+  <script src="app.js?v=20261222"></script>
 </body>
 </html>

@@ -146,6 +146,24 @@
         cat: "PBR / Shaders",
         color: "#f472b6",
         svg: `<svg viewBox="0 0 128 128" aria-hidden="true"><defs><radialGradient id="pbrBallGrad" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#fdf4ff"/><stop offset="28%" stop-color="#ec4899"/><stop offset="68%" stop-color="#6366f1"/><stop offset="100%" stop-color="#0f172a"/></radialGradient><clipPath id="pbrClip"><circle cx="64" cy="64" r="54"/></clipPath></defs><circle cx="64" cy="64" r="54" fill="url(#pbrBallGrad)"/><g clip-path="url(#pbrClip)" opacity="0.32" fill="none" stroke="#ffffff" stroke-width="2.5"><ellipse cx="64" cy="64" rx="54" ry="22"/><ellipse cx="64" cy="64" rx="22" ry="54"/><line x1="10" y1="64" x2="118" y2="64"/></g><ellipse cx="44" cy="39" rx="15" ry="9" transform="rotate(-25 44 39)" fill="#ffffff" opacity="0.48"/></svg>`
+      },
+      {
+        name: "Illustrator",
+        cat: "Vectores / Brand",
+        color: "#FF9A00",
+        svg: `<svg viewBox="0 0 128 128" aria-hidden="true"><rect x="6" y="6" width="116" height="116" rx="20" fill="#FF9A00"/><path fill="#330000" d="M105.33 1.6H22.67A22.64 22.64 0 0 0 0 24.27v79.46a22.64 22.64 0 0 0 22.67 22.67h82.66A22.64 22.64 0 0 0 128 103.73V24.27A22.64 22.64 0 0 0 105.33 1.6Zm-27.09 88H67.09a.82.82 0 0 1-.85-.59l-4.37-12.74H42L38 88.8a.93.93 0 0 1-1 .75H27c-.58 0-.74-.32-.58-1l17.1-49.4c.16-.54.32-1.12.53-1.76a18.14 18.14 0 0 0 .32-3.47.54.54 0 0 1 .43-.59h13.81c.43 0 .64.16.7.43l19.46 54.93c.16.59 0 .86-.53.86Zm18.4-.6c0 .59-.21.85-.69.85H85.49a.75.75 0 0 1-.8-.85V47.89c0-.53.22-.74.7-.74H96c.48 0 .69.26.69.74Zm-1.12-48.2a6.3 6.3 0 0 1-4.85 1.87 6.61 6.61 0 0 1-4.75-1.87 6.87 6.87 0 0 1-1.81-4.91A6.23 6.23 0 0 1 86 31.15a6.8 6.8 0 0 1 4.74-1.87 6.4 6.4 0 0 1 4.86 1.87 6.75 6.75 0 0 1 1.76 4.74 6.76 6.76 0 0 1-1.84 4.91ZM58.67 65.44H45.12c.8-2.24 1.6-4.75 2.35-7.47s1.65-5.33 2.45-7.89a64.65 64.65 0 0 0 1.81-6.88h.11c.37 1.28.75 2.67 1.17 4.16s.91 3.09 1.44 4.75 1 3.25 1.55 4.9 1 3.15 1.44 4.59.91 2.72 1.23 3.84Z"/></svg>`
+      },
+      {
+        name: "Photoshop",
+        cat: "Imagen / Mockups",
+        color: "#31A8FF",
+        svg: `<svg viewBox="0 0 128 128" aria-hidden="true"><rect x="6" y="6" width="116" height="116" rx="20" fill="#31A8FF"/><path fill="#001e36" d="M22.666 1.6C10.133 1.6 0 11.734 0 24.268v79.464C0 116.266 10.133 126.4 22.666 126.4h82.668c12.533 0 22.666-10.134 22.666-22.668V24.268C128 11.734 117.867 1.6 105.334 1.6H22.666zm23.201 31.734c4.373 0 8 .532 10.986 1.652A19.05 19.05 0 0 1 64 39.361a16.976 16.976 0 0 1 3.894 6.079c.8 2.24 1.225 4.533 1.225 6.933 0 4.587-1.066 8.373-3.2 11.36-2.132 2.986-5.118 5.227-8.585 6.507-3.627 1.334-7.627 1.813-12 1.813-1.28 0-2.135 0-2.668-.053-.533-.053-1.28-.053-2.293-.053v17.12c.053.373-.213.694-.586.747H29.44c-.426 0-.638-.215-.638-.695V34.24c0-.373.16-.588.533-.588.907 0 1.76 0 2.986-.052 1.28-.054 2.613-.052 4.053-.106 1.44-.053 2.987-.054 4.64-.107 1.654-.054 3.254-.053 4.854-.053zm1.19 10.504a18.68 18.68 0 0 0-.817.002c-1.386 0-2.613.001-3.627.055-1.066-.054-1.812-.001-2.185.052v17.92c.746.054 1.438.106 2.078.106h2.828c2.08 0 4.16-.32 6.133-.96 1.707-.48 3.2-1.494 4.373-2.827 1.12-1.334 1.654-3.146 1.654-5.493a8.776 8.776 0 0 0-1.226-4.746c-.907-1.386-2.188-2.454-3.735-3.04-1.727-.7-3.576-1.033-5.476-1.07zm44.73 2.723c2.187 0 4.427.158 6.613.478 1.6.213 3.146.642 4.586 1.229.214.053.427.265.533.478.054.213.108.427.108.64v8.694a.655.655 0 0 1-.266.533c-.48.107-.747.107-.96 0-1.6-.853-3.308-1.439-5.122-1.812-1.973-.427-3.946-.695-5.972-.695-1.067-.054-2.188.108-3.201.374-.694.16-1.28.534-1.653 1.067-.266.427-.426.96-.426 1.44s.214.96.534 1.386c.48.587 1.119 1.068 1.812 1.442a48.8 48.8 0 0 0 3.787 1.757c2.88.96 5.653 2.295 8.213 3.895 1.76 1.12 3.2 2.614 4.213 4.427a11.509 11.509 0 0 1 1.228 5.493 12.412 12.412 0 0 1-2.082 7.093 13.362 13.362 0 0 1-5.972 4.746c-2.614 1.12-5.814 1.707-9.654 1.707-2.454 0-4.852-.213-7.252-.693a21.51 21.51 0 0 1-5.44-1.707c-.373-.213-.641-.587-.588-1.014V78.24c0-.16.053-.374.213-.48.16-.107.32-.052.48.054a22.83 22.83 0 0 0 6.614 2.614c2.027.533 4.161.799 6.295.799 2.026 0 3.466-.267 4.426-.747.853-.373 1.439-1.28 1.439-2.24 0-.746-.426-1.441-1.28-2.135-.853-.693-2.613-1.492-5.226-2.505a32.638 32.638 0 0 1-7.574-3.84 13.81 13.81 0 0 1-4.053-4.533 11.44 11.44 0 0 1-1.226-5.44c0-2.293.639-4.48 1.812-6.453 1.333-2.133 3.308-3.84 5.602-4.906 2.506-1.28 5.652-1.867 9.44-1.867z"/></svg>`
+      },
+      {
+        name: "After Effects",
+        cat: "Motion / VFX",
+        color: "#9999FF",
+        svg: `<svg viewBox="0 0 128 128" aria-hidden="true"><defs><clipPath id="aeRound"><rect x="0" y="0" width="128" height="128" rx="22"/></clipPath></defs><g clip-path="url(#aeRound)"><rect x="6" y="6" width="116" height="116" fill="#9999FF"/><path fill="#1F0740" d="M87 52.4c-7.5.9-7.5 9.2-7.5 9.2h14.9c.1 0 .8-9.2-7.4-9.2zM38.2 63.1H51l-6.4-24.4z"/><path fill="#1F0740" d="M0 0v128h128V0H0zm57.5 88.6L53 72.5H36.2l-4.4 16.1h-9.4l16-54.9v-3.8h12.2l17.3 58.7H57.5zm46-19.6h-24c1.9 19.2 21.2 10 21.2 10v8s-1.3 2.6-14.8 2.6-16.3-18.3-16.3-18.3v-4.7s1.3-22 17.3-22 16.5 14.6 16.5 14.6V69z"/></g></svg>`
       }
     ];
 
@@ -194,14 +212,22 @@
       </div>
     `;
 
-    const jsonSnippet = {
-      alias: p.brand,
-      dev: ["GitHub", "Kotlin", "HTML/CSS/JS"],
-      games: ["Unity WebGL", "Construct", "Unreal"],
-      "3d": ["Blender", "Maya", "Texturizado"],
-      drive: "solo-lectura"
-    };
-    $("#profileJsonBlock").textContent = JSON.stringify(jsonSnippet, null, 2);
+    const strengthsWrap = $("#heroKeySkills");
+    if (strengthsWrap) {
+      const list = p.heroStrengths || [];
+      strengthsWrap.innerHTML = list
+        .map(
+          (item, i) => `
+          <div class="key-skill-item">
+            <span class="key-skill-idx">0${i + 1}</span>
+            <div class="key-skill-copy">
+              <strong>${esc(item.title)}</strong>
+              <span>${esc(item.desc)}</span>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
   }
 
   // Tema reactivo al scroll (experimento)
@@ -241,6 +267,12 @@
       accent2Rgb: "139, 92, 246",
       bgBase: "#0b0512",
       bgGlass: "rgba(28, 13, 38, 0.74)"
+    },
+    branding: {
+      accentRgb: "16, 185, 129",
+      accent2Rgb: "250, 204, 21",
+      bgBase: "#030e0a",
+      bgGlass: "rgba(8, 30, 22, 0.76)"
     },
     skills: {
       accentRgb: "56, 189, 248",
@@ -896,6 +928,60 @@
     });
   }
 
+  function renderBranding() {
+    const wrap = $("#brandingShowcase");
+    if (!wrap || !data.branding) return;
+    const b = data.branding;
+
+    wrap.innerHTML = `
+      <div class="glass-card branding-card">
+        <div class="branding-artwork-col">
+          <div class="branding-artwork-frame">
+            <img
+              src="${esc(b.image)}"
+              alt="${esc(b.imageAlt || b.title)}"
+              class="branding-artwork-img"
+              loading="lazy"
+            />
+            <div class="branding-art-badges">
+              <span class="status-pill status-live">Ilustración Vectorial</span>
+              <span class="reel-loop-pill">Andreas Preis Study</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="branding-info-col">
+          <span class="section-eyebrow">${esc(b.eyebrow)}</span>
+          <h3 class="branding-title">${esc(b.title)}</h3>
+          <p class="branding-subtitle">${esc(b.subtitle)}</p>
+          <p class="branding-summary">${esc(b.summary)}</p>
+
+          <div class="branding-highlights">
+            ${(b.highlights || [])
+              .map(
+                (hl) => `
+              <div class="branding-hl-card">
+                <strong>${esc(hl.label)}</strong>
+                <span>${esc(hl.desc)}</span>
+              </div>`
+              )
+              .join("")}
+          </div>
+
+          <div class="stack-row">
+            ${(b.stack || []).map((t) => `<span class="stack-chip">${esc(t)}</span>`).join("")}
+          </div>
+
+          <div class="branding-actions">
+            <a class="btn btn-primary" href="${esc(b.pdfUrl)}" target="_blank" rel="noopener noreferrer">
+              Ver PDF completo en Drive ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderSkills() {
     $("#skillsGrid").innerHTML = data.skills
       .map(
@@ -1185,6 +1271,7 @@
   renderGames();
   render3D("todos");
   renderAnimationsReel();
+  renderBranding();
   renderSkills();
   renderContactChannels();
   initTypewriter();

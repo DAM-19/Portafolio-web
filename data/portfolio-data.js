@@ -49,7 +49,33 @@ window.PORTFOLIO_DATA = {
       { value: "1 Click", label: "Acceso en Drive" }
     ],
     consolidatedProjects: "25+",
-    consolidatedLabel: "Proyectos, Apps, Juegos & Piezas 3D"
+    consolidatedLabel: "Proyectos, Apps, Juegos & Piezas 3D",
+    heroStrengths: [
+      {
+        title: "Productos reales publicados",
+        desc: "2 apps Android activas en Google Play (Depsal 360 y Valcore)."
+      },
+      {
+        title: "Puente entre arte y código",
+        desc: "Del diseño visual (Adobe / 3D) a la implementación en Unity, Kotlin o Web."
+      },
+      {
+        title: "Motion, 3D y videojuegos",
+        desc: "Modelado, rigging, animación 2D/3D y prototipos jugables en navegador."
+      },
+      {
+        title: "Autonomía y entrega completa",
+        desc: "Capacidad para investigar, iterar rápido y llevar piezas de cero a producción."
+      },
+      {
+        title: "Enfoque visual y UX",
+        desc: "Cuidado por composición, color, tipografía y experiencia del usuario."
+      },
+      {
+        title: "Trabajo remoto y bilingüe",
+        desc: "Español nativo · Inglés B1 · Francés A2 · Remoto o presencial en Bogotá."
+      }
+    ]
   },
 
   // --------------------------------------------------------------------------
@@ -197,7 +223,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   // --------------------------------------------------------------------------
-  // 4. ANIMACIÓN 2D / REEL COLLAGE (Carpeta assets/videos/animacion/)
+  // 4. ANIMACIÓN 2D Y MONTAJE / COLLAGE (Publicidad Audífonos al final)
   // --------------------------------------------------------------------------
   animations: [
     {
@@ -222,13 +248,6 @@ window.PORTFOLIO_DATA = {
       caption: "Animación tipográfica y montaje dinámico."
     },
     {
-      id: "anim-audifonos",
-      title: "Publicidad Audífonos",
-      tag: "Comercial / Producto",
-      video: "assets/videos/animacion/AUDIFONOS PUBLICIDAD.mp4",
-      caption: "Pieza publicitaria animada enfocada en producto."
-    },
-    {
       id: "anim-huida",
       title: "Donde Termina la Huida",
       tag: "Narrativa / Escena",
@@ -241,8 +260,51 @@ window.PORTFOLIO_DATA = {
       tag: "Trailer / Edición",
       video: "assets/videos/animacion/MINECRAFT DUNGEONS TRAILER.mp4",
       caption: "Edición de ritmo, cortes e impacto estilo tráiler."
+    },
+    // Próximamente: agrega aquí los 2 nuevos videos antes del cierre
+    {
+      id: "anim-audifonos",
+      title: "Publicidad Audífonos",
+      tag: "Cierre · Comercial 3D/2D",
+      video: "assets/videos/animacion/AUDIFONOS PUBLICIDAD.mp4",
+      caption: "Pieza publicitaria destacada enfocada en producto y montaje."
     }
   ],
+
+  // --------------------------------------------------------------------------
+  // 5. ILUSTRACIÓN Y BRANDING — EL SALTAMONTES ARCOÍRIS
+  // --------------------------------------------------------------------------
+  branding: {
+    id: "branding-saltamontes",
+    eyebrow: "PROYECTO INTEGRAL · VECTORES & IDENTIDAD",
+    title: "El Saltamontes Arcoíris — Fundamentos de la Forma",
+    subtitle: "Ilustración vectorial · Inspiración Andreas Preis · Tipografía & Mockups",
+    image: "assets/branding/saltamontes-arcoiris.jpg",
+    imageAlt: "Ilustración vectorial Fundamentos de la Forma - El Saltamontes Arcoíris",
+    summary:
+      "Ejercicio completo de ilustración con vectores donde se exploran principios de forma, color, proporción y ritmo visual. Tomando como referente la estética geométrica y orgánica de Andreas Preis combinada con estilo propio, el personaje —El Saltamontes Arcoíris— se llevó desde la ilustración principal hasta ejercicios tipográficos y múltiples mockups sobre productos reales.",
+    highlights: [
+      {
+        label: "Forma & Proporción",
+        desc: "Simetría constructiva, jerarquía de líneas y lectura clara de silueta."
+      },
+      {
+        label: "Color & Textura",
+        desc: "Paleta arcoíris de alto contraste acompañada de tramas orgánicas vectoriales."
+      },
+      {
+        label: "Tipografía",
+        desc: "Composición editorial aplicada al sistema visual «Fundamentos de la Forma»."
+      },
+      {
+        label: "Mockups Reales",
+        desc: "Adaptación de la ilustración principal sobre productos físicos reales."
+      }
+    ],
+    stack: ["Adobe Illustrator", "Ilustración Vectorial", "Branding", "Tipografía", "Mockups de Producto"],
+    // Enlace directo al PDF / libro en Google Drive
+    pdfUrl: "https://drive.google.com/drive/folders/1f2lz-iy-pi7lgGKGIw3AF4s7_BDfcu9q?usp=sharing"
+  },
 
   // --------------------------------------------------------------------------
   // 5. HABILIDADES Y PIPELINE — EN EL ORDEN EXACTO SOLICITADO
