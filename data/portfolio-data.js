@@ -110,7 +110,7 @@ window.PORTFOLIO_DATA = {
         "Prototipo de manejo empresarial tipo civilization exportado a WebGL para jugar directo en navegador.",
       role: "Game Design · Programación · Entorno 3D",
       stack: ["Unity WebGL", "C#", "Blender", "Material slots"],
-      playUrl: "https://business-hub-game.netlify.app/"
+      playUrl: "https://dam-19.github.io/Business-game-web/"
     },
     {
       id: "game-construct-rush",
@@ -124,7 +124,7 @@ window.PORTFOLIO_DATA = {
         " Videojuego de carreras 2D con varios poderes y mapas hecho a mano listo para cualquier plataforma.",
       role: "Diseño de niveles · Lógica · UI",
       stack: ["Construct", "HTML5 Export", "Game Feel"],
-      playUrl: "https://karts-game-web.netlify.app/"
+      playUrl: "https://dam-19.github.io/Karts-game-web/"
     },
     {
       id: "game-echo-ruins",

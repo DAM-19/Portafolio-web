@@ -747,6 +747,31 @@
       .join("");
   }
 
+  const loopVideoObserver =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const vid = entry.target;
+              if (entry.isIntersecting) {
+                vid.play().catch(() => {});
+              } else {
+                vid.pause();
+              }
+            });
+          },
+          { rootMargin: "240px 0px" }
+        )
+      : null;
+
+  function observeLoopVideo(vid) {
+    if (loopVideoObserver) {
+      loopVideoObserver.observe(vid);
+    } else {
+      vid.play().catch(() => {});
+    }
+  }
+
   function render3D(filter = "todos") {
     const items =
       filter === "todos"
@@ -767,11 +792,10 @@
           <video
             class="card-media-video"
             src="${esc(item.video || "")}"
-            autoplay
             loop
             muted
             playsinline
-            preload="auto"
+            preload="metadata"
           ></video>
           <div class="card-media-fallback" hidden>
             <span class="fallback-icon">▶</span>
@@ -807,7 +831,7 @@
         const fb = vid.nextElementSibling;
         if (fb) fb.hidden = false;
       });
-      vid.play().catch(() => {});
+      observeLoopVideo(vid);
     });
   }
 
@@ -828,11 +852,10 @@
           <video
             class="reel-video"
             src="${esc(encodeURI(anim.video))}"
-            autoplay
             loop
             muted
             playsinline
-            preload="auto"
+            preload="metadata"
           ></video>
           <div class="reel-overlay-caption">
             <h3>${esc(anim.title)}</h3>
@@ -869,7 +892,7 @@
         vid.addEventListener("loadedmetadata", assignSlot);
       }
 
-      vid.play().catch(() => {});
+      observeLoopVideo(vid);
     });
   }
 
